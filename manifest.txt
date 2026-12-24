@@ -1,0 +1,20 @@
+# Rutas relativas a $HOME que se respaldan (archivos o carpetas)
+.zshrc
+.zprofile
+.hammerspoon/init.lua
+.config/karabiner/karabiner.json
+.config/karabiner/assets
+.config/rex/init.lua
+.config/nvim
+.config/yazi
+.config/btop
+.config/ghostty
+.config/fzf
+.config/fastfetch
+.config/linearmouse
+.config/mole
+.config/starship.toml
+.config/starship-picker.sh
+.config/atuin/config.toml
+.config/git/ignore
+.config/gh/config.yml

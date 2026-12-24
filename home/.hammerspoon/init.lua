@@ -1,0 +1,124 @@
+local function moverPorBundleID(bundleID, frame)
+    for _, win in ipairs(hs.window.allWindows()) do
+        local app = win:application()
+        if app and app:bundleID() == bundleID then
+            win:setFrame(frame)
+            return true
+        end
+    end
+    return false
+end
+
+local function moverVentana(appName, frame)
+    local app = hs.application.find(appName)
+    if app then
+        local win = app:mainWindow()
+        if win then
+            win:setFrame(frame)
+            return true
+        end
+    end
+    return false
+end
+
+--[[
+    LAYOUT: ⌃⌥⌘⇧+Return
+    hs.hotkey.bind({"ctrl", "alt", "cmd", "shift"}, "return", function()
+    local mainScreen = hs.screen.mainScreen()
+    local screenFrame = mainScreen:frame()
+
+    -- Definir todas las posiciones posibles
+    local mitadIzquierda      = hs.geometry.rect(screenFrame.x, screenFrame.y, screenFrame.w / 2, screenFrame.h)
+    local mitadDerecha        = hs.geometry.rect(screenFrame.x + screenFrame.w / 2, screenFrame.y, screenFrame.w / 2, screenFrame.h)
+    local mitadSuperior       = hs.geometry.rect(screenFrame.x, screenFrame.y, screenFrame.w, screenFrame.h / 2)
+    local mitadInferior       = hs.geometry.rect(screenFrame.x, screenFrame.y + screenFrame.h / 2, screenFrame.w, screenFrame.h / 2)
+    local mitadSuperiorIzq    = hs.geometry.rect(screenFrame.x, screenFrame.y, screenFrame.w / 2, screenFrame.h / 2)
+    local mitadSuperiorDer    = hs.geometry.rect(screenFrame.x + screenFrame.w / 2, screenFrame.y, screenFrame.w / 2, screenFrame.h / 2)
+    local mitadInferiorIzq    = hs.geometry.rect(screenFrame.x, screenFrame.y + screenFrame.h / 2, screenFrame.w / 2, screenFrame.h / 2)
+    local mitadInferiorDer    = hs.geometry.rect(screenFrame.x + screenFrame.w / 2, screenFrame.y + screenFrame.h / 2, screenFrame.w / 2, screenFrame.h / 2)
+
+    -- Abrir apps
+    hs.execute('open "/Users/matiassinchi/Applications/GitHub.app"')
+    hs.application.launchOrFocus("Visual Studio Code")
+    hs.application.launchOrFocus("Ghostty")
+
+    hs.timer.doAfter(2, function()
+        -- GitHub por bundle ID (Safari App)
+        moverPorBundleID("com.apple.Safari.WebApp.259DA230-2777-47A5-9C09-3CF5A12C8C05", mitadSuperiorIzq)
+        moverVentana("Visual Studio Code", mitadDerecha)
+        moverVentana("Ghostty", mitadInferiorIzq)
+    end)
+end)
+--]]
+
+
+-- ⌥+Tab: desminimiza las ventanas de la app activa (incluye web apps de Safari/Chrome);
+-- si no hay minimizadas, alterna entre sus ventanas abiertas.
+function toggleVentanasApp()
+    local app = hs.application.frontmostApplication()
+    if not app then return end
+
+    local minimizadas, abiertas = {}, {}
+    for _, w in ipairs(app:allWindows()) do
+        if w:isStandard() or w:isMinimized() then
+            if w:isMinimized() then
+                table.insert(minimizadas, w)
+            else
+                table.insert(abiertas, w)
+            end
+        end
+    end
+
+    if #minimizadas > 0 then
+        for _, w in ipairs(minimizadas) do w:unminimize() end
+        minimizadas[#minimizadas]:focus()
+        return
+    end
+
+    if #abiertas > 1 then
+        -- Ordenar por z-order (de adelante hacia atrás) y traer la de más atrás
+        local orden = {}
+        for i, w in ipairs(hs.window.orderedWindows()) do orden[w:id()] = i end
+        table.sort(abiertas, function(a, b)
+            return (orden[a:id()] or math.huge) < (orden[b:id()] or math.huge)
+        end)
+        abiertas[#abiertas]:focus()
+    end
+end
+
+hs.hotkey.bind({"alt"}, "tab", toggleVentanasApp)
+
+hs.hotkey.bind({"ctrl", "cmd"}, "r", function()
+    hs.reload()
+end)
+require("hs.ipc")
+
+hs.allowAppleScript(true)
+
+-- Mouse follows focus: al cambiar de app/ventana con el teclado, si el cursor quedó
+-- fuera de la ventana enfocada, lo movemos al centro de ésta. Así el scroll (rueda o
+-- mouse_key de Karabiner) y el hover llegan a la ventana con foco y no a la anterior.
+local ignorarMouseFollows = {
+    ["com.raycast.macos"] = true,
+}
+
+local function cursorSigueFoco(win)
+    if not win or not win:isStandard() then return end
+    local app = win:application()
+    if app and ignorarMouseFollows[app:bundleID() or ""] then return end
+    if next(hs.mouse.getButtons()) then return end -- no interferir si se está arrastrando
+
+    local frame = win:frame()
+    local pos = hs.mouse.absolutePosition()
+    if not hs.geometry.point(pos):inside(frame) then
+        hs.mouse.absolutePosition(hs.geometry.rectMidPoint(frame))
+    end
+end
+
+mouseFollowsFocusFilter = hs.window.filter.new()
+mouseFollowsFocusFilter:subscribe(hs.window.filter.windowFocused, function(win)
+    -- pequeño retraso para que la ventana termine de ponerse en primer plano
+    hs.timer.doAfter(0.05, function()
+        cursorSigueFoco(hs.window.focusedWindow() or win)
+    end)
+end)

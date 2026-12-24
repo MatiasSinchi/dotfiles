@@ -1,0 +1,7 @@
+.DS_Store
+*.bak
+*.bak-*
+*.bak2-*
+automatic_backups
+node_modules
+.git

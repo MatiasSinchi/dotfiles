@@ -1,0 +1,16 @@
+# Abrir archivos de texto con nvim (LazyVim) en vez de vi/vim.
+# Se define aquí y no con $EDITOR porque yazi abierto desde Rex (cmd+shift+y)
+# no lee ~/.zshrc y caía a vi.
+[opener]
+edit = [
+  { run = 'nvim %s', desc = "nvim (LazyVim)", block = true, for = "unix" },
+]
+
+# Orden estilo Finder "Fecha de modificación": lo último que tocaste arriba,
+# con la hora de modificación a la derecha. Carpetas siempre primero.
+# Cambiar de orden dentro de yazi: ,a alfabético · ,m modificación · ,s tamaño (ver hoja de atajos).
+[mgr]
+sort_by        = "mtime"
+sort_reverse   = true
+sort_dir_first = true
+linemode       = "fecha"

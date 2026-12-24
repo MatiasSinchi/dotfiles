@@ -1,0 +1,10 @@
+// Reglas de markdownlint para nvim (advertencias del lint y autofix al guardar).
+// Se usan con --config desde lua/plugins/markdown.lua.
+{
+  "default": true,
+  "MD013": false, // largo de línea (80)
+  "MD033": false, // HTML dentro del markdown
+  "MD036": false, // negrita usada como título
+  "MD041": false, // la primera línea no es un título
+  "MD060": false  // estilo de columnas en tablas
+}

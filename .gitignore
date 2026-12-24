@@ -1,0 +1,7 @@
+.DS_Store
+*.bak*
+# Nunca versionar secretos
+.config/gh/hosts.yml
+.config/atuin/atuin-receipt.json
+.env
+*.key

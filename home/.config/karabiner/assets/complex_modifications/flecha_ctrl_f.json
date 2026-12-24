@@ -1,0 +1,18 @@
+{
+  "title": "Flecha con Control+F",
+  "rules": [
+    {
+      "description": "Control + F escribe ->",
+      "manipulators": [
+        {
+          "type": "basic",
+          "from": { "key_code": "f", "modifiers": { "mandatory": ["control"], "optional": ["caps_lock"] } },
+          "to": [
+            { "key_code": "hyphen" },
+            { "key_code": "period", "modifiers": ["left_shift"] }
+          ]
+        }
+      ]
+    }
+  ]
+}

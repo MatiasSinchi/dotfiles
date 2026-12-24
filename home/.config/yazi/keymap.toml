@@ -1,0 +1,49 @@
+[mgr]
+prepend_keymap = [
+  # gi = ir a iCloud Drive (symlink ~/iCloud)
+  { on = ["g", "i"], run = "cd ~/iCloud", desc = "Go to iCloud Drive" },
+
+  # gd = Downloads · gc = Documents · gC = ~/.config
+  { on = ["g", "d"], run = "cd ~/Downloads", desc = "Go to ~/Downloads" },
+  { on = ["g", "c"], run = "cd ~/Documents", desc = "Go to ~/Documents" },
+  { on = ["g", "C"], run = "cd ~/.config", desc = "Go to ~/.config" },
+ 
+  # Quitar gg (ir arriba) y gf (seguir symlink) del menú `g`
+  { on = ["g", "g"], run = "noop" },
+  { on = ["g", "f"], run = "noop" },
+
+  # Salir. Con la función `y` del shell:
+  #   Q = salir y dejar el shell en la carpeta donde estabas navegando
+  #   q = salir sin cambiar de carpeta (el shell queda donde lo lanzaste)
+  { on = "Q", run = "quit", desc = "Quit and cd" },
+  { on = "q", run = "quit --no-cwd-file", desc = "Quit without changing" },
+
+  # Ctrl+P = copiar la ruta completa del archivo al portapapeles (igual que `cp`)
+  { on = "<C-p>", run = "copy path", desc = "Copy path" },
+
+  # Ctrl+Y = copiar el ARCHIVO (no la ruta) al portapapeles del sistema, pegable en Finder, Mail, Slack, etc.
+  { on = "<C-y>", run = [
+    '''shell -- osascript -e 'on run argv' -e 'set f to POSIX file (item 1 of argv)' -e 'tell application "Finder" to set the clipboard to f' -e 'end run' %h''',
+    "yank",
+  ], desc = "Copy file to system clipboard" },
+
+  # Quitar "Copy directory URL" (c D) del menú de ayuda
+  { on = ["c", "D"], run = "noop" },
+
+  # c c = copiar el ARCHIVO (no la ruta) al portapapeles del sistema
+  { on = ["c", "c"], run = [
+    '''shell -- osascript -e 'on run argv' -e 'set f to POSIX file (item 1 of argv)' -e 'tell application "Finder" to set the clipboard to f' -e 'end run' %h''',
+    "yank",
+  ], desc = "Copy file" },
+
+  # c p = ruta completa · c f = nombre sin extensión · c n = nombre con extensión
+  { on = ["c", "p"], run = "copy path", desc = "Copy path" },
+  { on = ["c", "f"], run = "copy name_without_ext", desc = "Copy filename without extension" },
+  { on = ["c", "n"], run = "copy filename", desc = "Copy filename" },
+
+  # Orden por fecha con formato dd/mm (columnas "fecha" y "creacion" de init.lua)
+  { on = [",", "m"], run = ["sort mtime --reverse=no", "linemode fecha"], desc = "Sort by modified time" },
+  { on = [",", "M"], run = ["sort mtime --reverse=yes", "linemode fecha"], desc = "Sort by modified time (newest first)" },
+  { on = [",", "b"], run = ["sort btime --reverse=no", "linemode creacion"], desc = "Sort by birth time" },
+  { on = [",", "B"], run = ["sort btime --reverse=yes", "linemode creacion"], desc = "Sort by birth time (newest first)" },
+]
