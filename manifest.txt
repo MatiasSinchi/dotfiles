@@ -18,3 +18,9 @@
 .config/atuin/config.toml
 .config/git/ignore
 .config/gh/config.yml
+# YouTube: mpv (bajo consumo) + ytdl-rapido, comando `ver`, youtube-tui y sus suscripciones
+.config/mpv/mpv.conf
+.config/mpv/ytdl-rapido
+.local/bin/ver
+.config/youtube-tui
+.local/share/youtube-tui/subscriptions.json

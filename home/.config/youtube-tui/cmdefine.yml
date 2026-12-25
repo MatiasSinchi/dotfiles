@@ -1,0 +1,25 @@
+tpause: mpv tprop pause ;; echo success Toggled player pause
+resume: mpv sprop pause no ;; echo mpv Player resumed
+popular: loadpage popular
+watchhistory: loadpage watchhistory
+next: mpv playlist-next ;; echo mpv Skipped
+search: loadpage search
+library: loadpage library
+feed: loadpage feed
+sub: sync
+r: reload
+trending: loadpage trending
+channel: loadpage channel
+rc: reload configs
+back: mpv playlist-previous ;; echo mpv Skipped
+bookmarks: loadpage bookmarks
+video: loadpage video
+q: quit
+h: help
+playlist: loadpage playlist
+v: version
+cp: copy
+print: echo
+pause: mpv sprop pause yes ;; echo mpv Player paused
+exit: quit
+x: quit

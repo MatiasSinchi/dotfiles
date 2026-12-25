@@ -1,0 +1,165 @@
+#!/usr/bin/env python3
+"""Abre videos de YouTube en mpv y los controla, también desde el iPhone (Rex).
+
+  ver ENLACE      abre el video; si ya hay uno en marcha, lo pone en cola
+  ver             igual, con el enlace que esté copiado
+  ver pausa       pausa
+  ver sigue       reanuda
+  ver vol 60      volumen, de 0 a 100
+  ver siguiente   pasa al siguiente de la cola
+  ver cerrar      cierra el video y vacía la cola
+
+Solo acepta enlaces de YouTube. Solo controla videos abiertos con «ver».
+"""
+import fcntl
+import json
+import os
+import re
+import socket
+import subprocess
+import sys
+import time
+
+CARPETA = os.path.expanduser('~/Library/Caches/ver')
+SOCKET = os.path.join(CARPETA, 'mpv.sock')
+REGISTRO = os.path.join(CARPETA, 'mpv.log')
+ESPERA_MAX = 40  # segundos hasta dejar de esperar a que cargue el video
+
+ENLACE = re.compile(
+    r'https?://(?:(?:www|m|music)\.)?(?:youtube\.com|youtu\.be)/[\w\-.~/?=&%@+]+', re.ASCII)
+
+
+class Mpv:
+    """Conexión con el mpv que abrió «ver»."""
+
+    def __init__(self):
+        self.s = socket.socket(socket.AF_UNIX)
+        self.s.settimeout(3)
+        try:
+            self.s.connect(SOCKET)
+        except OSError:
+            self.s.close()
+            raise
+        self.lineas = self.s.makefile('r', encoding='utf-8', errors='replace')
+
+    def orden(self, *args):
+        self.s.sendall((json.dumps({'command': args, 'request_id': 1}) + '\n').encode())
+        for linea in self.lineas:
+            r = json.loads(linea)
+            if r.get('request_id') == 1 and 'error' in r:
+                return r.get('data') if r['error'] == 'success' else None
+        raise OSError('mpv cerró la conexión')
+
+    def espera_carga(self):
+        """True si el video cargó, False si falló, None si aún no se sabe."""
+        self.s.settimeout(ESPERA_MAX)
+        try:
+            for linea in self.lineas:
+                r = json.loads(linea)
+                if r.get('event') == 'file-loaded':
+                    return True
+                if r.get('event') == 'end-file':
+                    return False
+        except TimeoutError:
+            return None
+        except OSError:
+            pass
+        return False
+
+
+def conecta():
+    try:
+        return Mpv()
+    except OSError:
+        return None
+
+
+def motivo_del_fallo():
+    try:
+        with open(REGISTRO, encoding='utf-8', errors='replace') as f:
+            errores = [l.strip() for l in f if 'ERROR' in l]
+    except OSError:
+        errores = []
+    return errores[-1] if errores else f'detalles en {REGISTRO}'
+
+
+def abre(texto):
+    m = ENLACE.search(texto)
+    if not m:
+        sys.exit('ver: no encuentro un enlace de YouTube.')
+    url = m.group()
+
+    # El candado evita abrir dos ventanas si llegan dos enlaces casi a la vez.
+    with open(os.path.join(CARPETA, 'candado'), 'w') as candado:
+        fcntl.flock(candado, fcntl.LOCK_EX)
+        mpv = conecta()
+        if mpv:
+            if mpv.orden('loadfile', url, 'append-play') is None:
+                sys.exit('ver: mpv no aceptó el video.')
+            total = mpv.orden('get_property', 'playlist-count') or 1
+            actual = mpv.orden('get_property', 'playlist-pos') or 0
+            faltan = max(1, total - actual - 1)
+            aviso = f'Añadido a la cola · {faltan} por ver'
+            mpv.orden('show-text', aviso, 4000)
+            print(f'{aviso}: {url}')
+            return
+
+        print(f'Abriendo {url} …', flush=True)
+        with open(REGISTRO, 'w') as registro:
+            # Sesión propia: el video sigue aunque se cierre la terminal.
+            proceso = subprocess.Popen(
+                ['mpv', f'--input-ipc-server={SOCKET}', '--input-terminal=no',
+                 '--term-status-msg=', '--', url],
+                stdin=subprocess.DEVNULL, stdout=registro, stderr=registro,
+                start_new_session=True)
+        limite = time.monotonic() + 10
+        while not (mpv := conecta()):
+            if proceso.poll() is not None or time.monotonic() > limite:
+                sys.exit(f'ver: mpv no arrancó; detalles en {REGISTRO}')
+            time.sleep(0.05)
+
+    cargado = mpv.espera_carga()
+    if cargado is False:
+        sys.exit(f'ver: no se pudo abrir. {motivo_del_fallo()}')
+    if cargado is None:
+        print('Sigue cargando…')
+    else:
+        print(f'Reproduciendo: {mpv.orden("get_property", "media-title")}')
+
+
+def controla(accion, valor):
+    ordenes = {
+        'pausa': ('set_property', 'pause', True),
+        'sigue': ('set_property', 'pause', False),
+        'siguiente': ('playlist-next', 'force'),
+        'cerrar': ('quit',),
+    }
+    if accion == 'vol':
+        if not re.fullmatch(r'\d{1,3}', valor or '', re.ASCII):
+            sys.exit('ver: usa un número de 0 a 100, por ejemplo «ver vol 60».')
+        ordenes['vol'] = ('set_property', 'volume', min(100, int(valor)))
+    mpv = conecta()
+    if not mpv:
+        sys.exit('ver: no hay ningún video abierto con «ver».')
+    try:
+        mpv.orden(*ordenes[accion])
+    except OSError:
+        if accion not in ('cerrar', 'siguiente'):  # estas pueden cerrar mpv
+            raise
+    print('Hecho.')
+
+
+def main():
+    args = sys.argv[1:]
+    os.makedirs(CARPETA, mode=0o700, exist_ok=True)
+    if args and args[0] in ('-h', '--help', 'ayuda'):
+        print(__doc__.strip())
+    elif args and args[0] in ('pausa', 'sigue', 'vol', 'siguiente', 'cerrar'):
+        controla(args[0], args[1] if len(args) > 1 else None)
+    elif args:
+        abre(' '.join(args))
+    else:
+        abre(subprocess.run(['pbpaste'], capture_output=True, text=True).stdout)
+
+
+main()

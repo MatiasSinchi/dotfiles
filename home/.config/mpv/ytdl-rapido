@@ -1,0 +1,66 @@
+#!/usr/bin/env python3
+"""Lo llama mpv (ytdl_hook) en lugar de yt-dlp; ver ytdl_path en mpv.conf.
+
+YouTube obliga a esperar la duración del anuncio previo (4-6 s) con los clientes
+por defecto de yt-dlp. El cliente "visionos" no trae esa espera y da los mismos
+formatos. Omitir HLS ahorra una consulta más.
+
+A veces YouTube entrega a visionos URLs que dan 403 a mitad del video. Se
+detectan pidiendo unos bytes del final; en ese caso se pide otra sesión.
+
+Si la vía rápida no sirve (directos, que solo tienen HLS, videos que visionos no
+admite o 403 repetidos), se usa yt-dlp sin cambios.
+"""
+import json
+import os
+import re
+import subprocess
+import sys
+import urllib.error
+import urllib.parse
+import urllib.request
+
+RAPIDO = ['--extractor-args', 'youtube:skip=hls;player_client=visionos']
+INTENTOS = 3
+
+
+def se_corta(info):
+    """True si YouTube rechaza (403) el final de la pista más pequeña elegida."""
+    pistas = []
+    for f in info.get('requested_formats') or [info]:
+        url = f.get('url') or ''
+        clen = urllib.parse.parse_qs(urllib.parse.urlsplit(url).query).get('clen')
+        if clen:
+            pistas.append((int(clen[0]), url, f.get('http_headers') or {}))
+    if not pistas:
+        return False
+    tam, url, cabeceras = min(pistas, key=lambda p: p[0])
+    rango = {'Range': f'bytes={max(0, tam - 1000)}-{tam - 1}'}
+    try:
+        urllib.request.urlopen(
+            urllib.request.Request(url, headers={**cabeceras, **rango}), timeout=3).close()
+    except urllib.error.HTTPError as e:
+        return e.code == 403
+    except OSError:
+        pass  # un fallo de red aquí no dice nada sobre la URL
+    return False
+
+
+def main():
+    args = sys.argv[1:]
+    if args and re.match(r'(https?://)?([\w-]+\.)*(youtube\.com|youtu\.be)/', args[-1]):
+        for _ in range(INTENTOS):
+            r = subprocess.run(['yt-dlp', *RAPIDO, *args], capture_output=True)
+            if r.returncode != 0:
+                break
+            try:
+                cortado = se_corta(json.loads(r.stdout))
+            except ValueError:
+                break
+            if not cortado:
+                sys.stdout.buffer.write(r.stdout)
+                return
+    os.execvp('yt-dlp', ['yt-dlp', *args])
+
+
+main()
