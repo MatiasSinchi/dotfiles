@@ -1,6 +1,6 @@
 #!/bin/sh
 # Lista archivos (f) o carpetas (d) para fzf. Uso: files.sh [f|d]
-# Lo usan FZF_DEFAULT_COMMAND, Ctrl+F (archivos) y Alt+C (carpetas) de ~/.zshrc.
+# Lo usan FZF_DEFAULT_COMMAND, Ctrl+F (archivos) y Ctrl+D (carpetas) de ~/.zshrc.
 #
 # - Siempre se excluyen carpetas pesadas o sin interés (en cualquier nivel).
 # - Solo cuando estás en ~ se excluyen además carpetas de caché/apps del home

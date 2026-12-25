@@ -34,4 +34,9 @@ if vim.fn.executable(karabiner_cli) == 1 then
     group = group,
     callback = function() set_in_nvim(0, true) end,
   })
+  -- Cuando abres nvim sin archivo, LazyVim carga autocmds.lua en VeryLazy
+  -- (después de VimEnter), así que el autocmd VimEnter no llega a dispararse.
+  if vim.v.vim_did_enter == 1 and #vim.api.nvim_list_uis() > 0 then
+    set_in_nvim(1)
+  end
 end

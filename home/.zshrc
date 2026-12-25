@@ -172,17 +172,25 @@ function y() {
 # ----------------------------------------------------------------------------
 # 10. INICIALIZACIÓN FINAL (el orden importa)
 #     fzf primero, atuin después => Ctrl+R es el historial de atuin;
-#     fzf: Ctrl+F busca archivos (antes Ctrl+T). Alt+C (= Option+C) carpetas.
+#     fzf: Ctrl+F busca archivos (antes Ctrl+T). Ctrl+D carpetas (antes Alt+C).
 #     starship siempre al final.
 # ----------------------------------------------------------------------------
 source <(fzf --zsh)
 
 # Ctrl+F = buscar archivos con fzf (Ctrl+T vuelve a su función original).
-# Ojo: Karabiner usa Ctrl+A para escribir "->", no Ctrl+F.
+# Ctrl+D = buscar directorios con fzf (Alt+C vuelve a su función original).
+# IGNORE_EOF es obligatorio para que zsh no intercepte Ctrl+D como EOF en línea vacía
+# (y no cambia stty eof, así que Ctrl+D sigue mandando EOF en python, node, cat, ssh).
+# Ojo: Karabiner usa Ctrl+A para escribir "->", no Ctrl+F ni Ctrl+D.
+setopt IGNORE_EOF
 for _m in emacs viins vicmd; do
   bindkey -M $_m '^F' fzf-file-widget
   bindkey -M $_m '^T' transpose-chars
+  bindkey -M $_m '^D' fzf-cd-widget
 done
+bindkey -M emacs '\ec' capitalize-word
+bindkey -M viins -r '\ec'
+bindkey -M vicmd -r '\ec'
 unset _m
 
 . "$HOME/.atuin/bin/env"
@@ -194,3 +202,7 @@ command -v zoxide >/dev/null 2>&1 && eval "$(zoxide init zsh)"   # cd inteligent
 #if command -v fastfetch &> /dev/null && [ ${SHLVL} -eq 1 ]; then fastfetch; fi
 
 eval "$(starship init zsh)"
+
+# YouTube TUI (cargo) y alias
+export PATH="$HOME/.cargo/bin:$PATH"
+alias yt='youtube-tui'

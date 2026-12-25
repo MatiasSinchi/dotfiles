@@ -115,6 +115,25 @@ local function cursorSigueFoco(win)
     end
 end
 
+-- ✦Y (Right Cmd + Y): trae al frente la ventana de mpv (la de `ver` o la de `yt`).
+-- mpv no es una app con bundle (no tiene .app), así que se busca por nombre.
+function enfocarMpv()
+    for _, app in ipairs(hs.application.runningApplications()) do
+        if app:name() == "mpv" then
+            local win = app:mainWindow() or app:allWindows()[1]
+            if win then
+                if win:isMinimized() then win:unminimize() end
+                app:activate()
+                win:focus()
+                return
+            end
+        end
+    end
+    hs.alert.show("mpv no está abierto", 1)
+end
+
+hs.hotkey.bind({"cmd", "ctrl", "alt", "shift"}, "y", enfocarMpv)
+
 mouseFollowsFocusFilter = hs.window.filter.new()
 mouseFollowsFocusFilter:subscribe(hs.window.filter.windowFocused, function(win)
     -- pequeño retraso para que la ventana termine de ponerse en primer plano

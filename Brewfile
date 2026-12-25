@@ -51,6 +51,10 @@ brew "lsd"
 brew "minikube"
 # Deep clean and optimize your Mac
 brew "mole"
+# Feature-rich command-line audio/video downloader
+brew "yt-dlp"
+# Media player based on MPlayer and mplayer2
+brew "mpv"
 # Open source relational database management system
 brew "mysql"
 # Ambitious Vim-fork focused on extensibility and agility
@@ -67,6 +71,8 @@ brew "poppler"
 brew "ripgrep"
 # CLI proxy to minimize LLM token consumption
 brew "rtk"
+# Safe, concurrent, practical language
+brew "rust"
 # Cross-shell prompt for astronauts
 brew "starship"
 # Postgres development platform
@@ -83,8 +89,6 @@ brew "vitetris"
 brew "wimlib"
 # Blazing fast terminal file manager written in Rust, based on async I/O
 brew "yazi"
-# Feature-rich command-line audio/video downloader
-brew "yt-dlp"
 # Shell extension to navigate your filesystem faster
 brew "zoxide"
 # Fish-like fast/unobtrusive autosuggestions for zsh
@@ -95,6 +99,8 @@ brew "artginzburg/tap/sudo-touchid", trusted: true
 brew "thezoraiz/ascii-image-converter/ascii-image-converter", trusted: true
 # Android SDK component
 cask "android-platform-tools"
+# Terminal interface for Antigravity agents
+cask "antigravity-cli"
 # Display management tool
 cask "betterdisplay"
 # OpenAI's official ChatGPT desktop app
@@ -178,4 +184,5 @@ vscode "vscjava.vscode-maven"
 vscode "vscodevim.vim"
 vscode "whizkydee.material-palenight-theme"
 vscode "zhuangtongfa.material-theme"
+cargo "youtube-tui"
 npm "corepack"
