@@ -15,6 +15,12 @@ rex.bind("cmd+shift+j", "pane.split", { direction = "down" })
 rex.bind("cmd+shift+k", "pane.split", { direction = "up" })
 rex.bind("cmd+shift+l", "pane.split", { direction = "right" })
 
+-- Reabrir lo último que se cerró (panel, pestaña o sesión): cmd+shift+t
+rex.bind("cmd+shift+t", "session.undo_close")
+
+-- Go to Anything (buscar sesiones, pestañas y paneles): cmd+p
+rex.bind("cmd+p", "pane.go_to")
+
 -- Modo copia directo en visual: entra a copy mode y empieza la selección
 rex.action{
   name  = "copy_visual",
@@ -64,3 +70,14 @@ rex.action{
   end,
 }
 rex.bind("cmd+shift+y", "yazi_split")
+
+-- btop en su propia sesión "btop" (cmd+shift+b). Si ya existe, cambia a ella.
+-- Hyper+A (Hammerspoon) llama directo a ~/.config/rex/btop.sh.
+rex.action{
+  name  = "btop_window",
+  title = "Open btop",
+  run   = function(ctx, args)
+    rex.exec({ os.getenv("HOME") .. "/.config/rex/btop.sh" })
+  end,
+}
+rex.bind("cmd+shift+b", "btop_window")

@@ -1,5 +1,4 @@
 tap "artginzburg/tap"
-tap "stuible/tap"
 tap "thezoraiz/ascii-image-converter", "https://github.com/TheZoraiz/homebrew-ascii-image-converter"
 # Clone of cat(1) with syntax highlighting and Git integration
 brew "bat"
@@ -35,6 +34,8 @@ brew "gh"
 brew "git"
 # Syntax-highlighting pager for git and diff output
 brew "git-delta"
+# Open source programming language to build simple/reliable/efficient software
+brew "go"
 # Lazier way to manage everything docker
 brew "lazydocker"
 # Simple terminal UI for git commands

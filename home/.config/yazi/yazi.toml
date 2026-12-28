@@ -5,6 +5,15 @@
 edit = [
   { run = 'nvim %s', desc = "nvim (LazyVim)", block = true, for = "unix" },
 ]
+preview = [
+  { run = 'open -a Preview %s', desc = "Preview (Apple)", for = "macos" },
+]
+
+# PDF: Enter en yazi lo abre en Preview de Apple.
+[open]
+prepend_rules = [
+  { url = "*.pdf", use = "preview" },
+]
 
 # Orden estilo Finder "Fecha de modificación": lo último que tocaste arriba,
 # con la hora de modificación a la derecha. Carpetas siempre primero.

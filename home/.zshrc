@@ -17,7 +17,10 @@ export ZSH="$HOME/.oh-my-zsh"
 # Vacío: el prompt lo maneja Starship (se inicializa al final)
 ZSH_THEME=""
 
-plugins=(git zsh-syntax-highlighting zsh-vi-mode)
+plugins=(git zsh-syntax-highlighting)
+# vi-mode solo fuera de nvim: su terminal ya tiene modo normal (Esc Esc),
+# y las dos capas se pisan. nvim define $NVIM en las terminales que abre.
+[[ -z $NVIM ]] && plugins+=(zsh-vi-mode)
 
 # zsh-vi-mode: inicializar al cargar, no en el primer prompt.
 # Si no, pisa los atajos de fzf (Ctrl+T, Alt+C) y atuin (Ctrl+R) cargados después.
@@ -25,10 +28,16 @@ ZVM_INIT_MODE=sourcing
 # No interferir con el cursor de Ghostty
 ZVM_CURSOR_STYLE_ENABLED=false
 
+# Catppuccin Macchiato para zsh-syntax-highlighting (debe ir antes de cargar el plugin)
+source "$HOME/.config/zsh/catppuccin_macchiato-zsh-syntax-highlighting.zsh"
 source "$ZSH/oh-my-zsh.sh"
+# Sin el plugin, zsh elegiría atajos vi igualmente porque EDITOR=nvim
+[[ -n $NVIM ]] && bindkey -e
 
 # zsh-autosuggestions (instalado vía Homebrew)
 source /opt/homebrew/share/zsh-autosuggestions/zsh-autosuggestions.zsh
+
+# El "super Tab" se define en la sección 10, después de fzf.
 
 
 # ----------------------------------------------------------------------------
@@ -42,6 +51,8 @@ export PATH="$PATH:$HOME/flutter/bin"
 export PNPM_HOME="$HOME/Library/pnpm"
 export PATH="$PNPM_HOME/bin:$PATH"
 
+export PATH="$HOME/.cargo/bin:$PATH"
+
 
 # ----------------------------------------------------------------------------
 # 3. DESARROLLO (node, angular, pnpm)
@@ -54,6 +65,7 @@ source <(ng completion script)
 
 alias serve="ng serve -o"
 alias pn="pnpm"
+alias gr="go run ."   # reemplaza el gr (git remote) del plugin git
 
 
 # ----------------------------------------------------------------------------
@@ -69,18 +81,30 @@ export FZF_CTRL_T_COMMAND="$FZF_DEFAULT_COMMAND"
 export FZF_ALT_C_COMMAND="$HOME/.config/fzf/files.sh d"
 
 export FZF_DEFAULT_OPTS="--height=40% --layout=reverse --border --info=inline --bind=ctrl-/:toggle-preview"
+# Colores Catppuccin Macchiato para fzf
+export FZF_DEFAULT_OPTS="$FZF_DEFAULT_OPTS \
+--color=bg+:#363a4f,bg:#24273a,spinner:#f4dbd6,hl:#ed8796 \
+--color=fg:#cad3f5,header:#ed8796,info:#c6a0f6,pointer:#f4dbd6 \
+--color=marker:#b7bdf8,fg+:#cad3f5,prompt:#c6a0f6,hl+:#ed8796 \
+--color=selected-bg:#494d64,border:#6e738d,label:#cad3f5"
+# Tema de bat (previews de fzf/yazi y delta)
+export BAT_THEME="Catppuccin Macchiato"
 
 # Ctrl+F (buscador de archivos): teclas dentro de fzf
-#   Enter       abre el archivo en nvim
-#   Ctrl+P      copia la ruta completa al portapapeles
-#   Ctrl+O      lo abre en yazi (carpeta con el archivo seleccionado)
-#   Ctrl+Space  pega el nombre en la terminal (el comportamiento clásico)
+#   Enter       abre el archivo (abrir)
+#   Ctrl+P      copia la ruta absoluta al portapapeles
+#   Ctrl+O      lo abre en yazi
+#   Ctrl+Space  pega el nombre en la terminal
+#   Ctrl+R      cambia la búsqueda a ~ (home) sin cerrar fzf
+#   Ctrl+T      vuelve a buscar desde la carpeta donde abriste fzf
 export FZF_CTRL_T_OPTS="--preview '$HOME/.config/fzf/preview.sh {}' \
-  --bind 'enter:execute(nvim {})+abort' \
-  --bind 'ctrl-p:execute-silent(printf %s \"\$PWD\"/{} | pbcopy)+abort' \
+  --bind 'enter:execute($HOME/.local/bin/abrir {})+abort' \
+  --bind 'ctrl-p:execute-silent($HOME/.config/fzf/copiar.sh {})+abort' \
   --bind 'ctrl-o:execute(yazi {})+abort' \
   --bind 'ctrl-space:accept' \
-  --header 'enter: nvim | ^p: copiar ruta | ^o: yazi | ^space: pegar nombre'"
+  --bind 'ctrl-r:reload($HOME/.config/fzf/list.sh home)+change-prompt(home > )' \
+  --bind 'ctrl-t:reload($HOME/.config/fzf/list.sh here)+change-prompt(> )' \
+  --header '^p path · ^o yazi · ^r home · ^t aquí · ^spc pegar'"
 export FZF_ALT_C_OPTS="--preview '$HOME/.config/fzf/preview.sh {}'"
 
 
@@ -88,6 +112,7 @@ export FZF_ALT_C_OPTS="--preview '$HOME/.config/fzf/preview.sh {}'"
 # 5. ALIAS: BÁSICOS Y NAVEGACIÓN
 # ----------------------------------------------------------------------------
 alias h="cd ~"
+alias e="exit"
 alias repos="cd ~/Documents/git_repos"
 alias jrdev="cd ~/Documents/git_repos/jrDev"
 alias uni="cd ~/Universidad/6to"
@@ -95,6 +120,7 @@ alias icloud="cd ~/iCloud"   # symlink a iCloud Drive (no lo indexa fzf desde ~)
 alias .config="$HOME/.config"      # entrar a la carpeta config (raycast, karabiner, etc.)
 
 alias rm='trash'                   # rm manda a la papelera (no acepta -r ni -f: usa `rm carpeta`)
+alias tl="tldr"
 alias as-tree="tree --fromfile"    # as-tree (deprecado) reemplazado por tree --fromfile
 
 # lsd en lugar de ls
@@ -138,6 +164,7 @@ alias gtree="git log --graph --abbrev-commit --decorate --format=format:'%C(bold
 # ----------------------------------------------------------------------------
 alias l="lazygit"        # git en TUI
 alias f="fzf"            # buscador difuso (usa FZF_DEFAULT_COMMAND de arriba)
+alias yt="youtube-tui"   # YouTube en TUI (cargo)
 # y  -> yazi, es una función (ver sección 9) para que el shell quede en la carpeta donde sales
 
 
@@ -146,6 +173,7 @@ alias f="fzf"            # buscador difuso (usa FZF_DEFAULT_COMMAND de arriba)
 # ----------------------------------------------------------------------------
 alias c="claude"
 alias cop="copilot"
+alias a="agy"
 
 # Estos solo se activan si la herramienta está instalada:
 #   brew install bat zoxide btop git-delta lazydocker
@@ -175,7 +203,24 @@ function y() {
 #     fzf: Ctrl+F busca archivos (antes Ctrl+T). Ctrl+D carpetas (antes Alt+C).
 #     starship siempre al final.
 # ----------------------------------------------------------------------------
+fzf_default_completion=expand-or-complete   # evita un bucle con el widget de abajo
 source <(fzf --zsh)
+
+# Super Tab: acepta la sugerencia gris si está visible; si no, autocompleta.
+# Tras un espacio (`cd <Tab>`) lista las opciones, aunque haya sugerencia.
+# `**<Tab>` sigue abriendo fzf. Debe ir después de fzf, que también asigna Tab.
+accept-suggestion-or-complete() {
+  if [[ -n $POSTDISPLAY && $LBUFFER != *'**' && $LBUFFER != *' ' ]]; then
+    zle autosuggest-accept
+  else
+    zle fzf-completion
+  fi
+}
+zle -N accept-suggestion-or-complete
+# Sin esto, zsh-autosuggestions borra la sugerencia antes de ejecutar el widget
+ZSH_AUTOSUGGEST_IGNORE_WIDGETS+=(accept-suggestion-or-complete)
+bindkey -M viins '^I' accept-suggestion-or-complete
+bindkey -M emacs '^I' accept-suggestion-or-complete
 
 # Ctrl+F = buscar archivos con fzf (Ctrl+T vuelve a su función original).
 # Ctrl+D = buscar directorios con fzf (Alt+C vuelve a su función original).
@@ -202,7 +247,3 @@ command -v zoxide >/dev/null 2>&1 && eval "$(zoxide init zsh)"   # cd inteligent
 #if command -v fastfetch &> /dev/null && [ ${SHLVL} -eq 1 ]; then fastfetch; fi
 
 eval "$(starship init zsh)"
-
-# YouTube TUI (cargo) y alias
-export PATH="$HOME/.cargo/bin:$PATH"
-alias yt='youtube-tui'

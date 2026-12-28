@@ -1,0 +1,16 @@
+Parche local para RustyPipe 0.11.4 (usado por youtube-tui 0.9.4), 27/12/2026.
+
+Problema: los videos colaborativos (varios canales) fallaban con
+"could not find secondary_info": YouTube ya no manda `title` del canal en esos videos.
+El parche toma como canal al primer colaborador de la lista.
+
+Reinstalar youtube-tui con el parche:
+  git clone https://codeberg.org/ThetaDev/rustypipe.git && cd rustypipe
+  git checkout rustypipe/v0.11.4 && git apply ~/.config/youtube-tui/parches/rustypipe-0.11.4-colaboraciones.patch
+  cp -R ~/.cargo/registry/src/index.crates.io-*/youtube-tui-0.9.4 ../ytt && cd ../ytt
+  printf '\n[patch.crates-io]\nrustypipe = { path = "../rustypipe" }\n' >> Cargo.toml
+  LIBRARY_PATH=/opt/homebrew/lib cargo install --path . --force --no-default-features --features clipboard,halfblock,mpv,rustypipe
+
+Volver a la versión oficial:
+  LIBRARY_PATH=/opt/homebrew/lib cargo install youtube-tui --force --no-default-features --features clipboard,halfblock,mpv,rustypipe
+  (o restaurar ~/.cargo/bin/youtube-tui.oficial-0.9.4.bak)

@@ -24,3 +24,7 @@
 .local/bin/ver
 .config/youtube-tui
 .local/share/youtube-tui/subscriptions.json
+# Archivos de los que dependen zsh, fzf, Rex y Hammerspoon
+.config/zsh
+.config/rex/btop.sh
+.local/bin/abrir

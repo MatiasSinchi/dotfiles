@@ -34,9 +34,52 @@ if vim.fn.executable(karabiner_cli) == 1 then
     group = group,
     callback = function() set_in_nvim(0, true) end,
   })
+  -- Con el menú de autocompletado abierto, Karabiner deja pasar Ctrl+N
+  -- (siguiente opción). Cerrado, Ctrl+N sigue escribiendo ñ.
+  local function set_menu(value, sync)
+    local cmd = { karabiner_cli, "--set-variables", '{"nvim_menu":' .. value .. "}" }
+    if sync then
+      vim.fn.system(cmd)
+    else
+      vim.fn.jobstart(cmd, { detach = true })
+    end
+  end
+  vim.api.nvim_create_autocmd("User", {
+    group = group,
+    pattern = "BlinkCmpMenuOpen",
+    callback = function() set_menu(1) end,
+  })
+  vim.api.nvim_create_autocmd("User", {
+    group = group,
+    pattern = "BlinkCmpMenuClose",
+    callback = function() set_menu(0) end,
+  })
+  vim.api.nvim_create_autocmd({ "FocusLost", "VimSuspend", "InsertLeave" }, {
+    group = group,
+    callback = function() set_menu(0) end,
+  })
+  vim.api.nvim_create_autocmd("VimLeavePre", {
+    group = group,
+    callback = function() set_menu(0, true) end,
+  })
   -- Cuando abres nvim sin archivo, LazyVim carga autocmds.lua en VeryLazy
   -- (después de VimEnter), así que el autocmd VimEnter no llega a dispararse.
   if vim.v.vim_did_enter == 1 and #vim.api.nvim_list_uis() > 0 then
     set_in_nvim(1)
   end
 end
+
+-- PDF: cualquier .pdf que se abra en nvim (explorador de snacks, :e, fzf, etc.)
+-- se abre en Preview de Apple y el buffer binario se descarta.
+vim.api.nvim_create_autocmd("BufReadPost", {
+  pattern = "*.pdf",
+  callback = function(ev)
+    local file = vim.fn.fnamemodify(ev.file, ":p")
+    vim.schedule(function()
+      vim.fn.jobstart({ "open", "-a", "Preview", file }, { detach = true })
+      if vim.api.nvim_buf_is_valid(ev.buf) then
+        vim.api.nvim_buf_delete(ev.buf, { force = true })
+      end
+    end)
+  end,
+})

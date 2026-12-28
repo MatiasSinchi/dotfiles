@@ -41,6 +41,9 @@ prepend_keymap = [
   { on = ["c", "f"], run = "copy name_without_ext", desc = "Copy filename without extension" },
   { on = ["c", "n"], run = "copy filename", desc = "Copy filename" },
 
+  # T = mandar a la Papelera los temporales de Office (~$*.docx…) de la carpeta actual
+  { on = "T", run = "shell -- bash ~/.config/yazi/scripts/limpiar-office.sh", desc = "Trash Office lock files (~$)" },
+
   # Orden por fecha con formato dd/mm (columnas "fecha" y "creacion" de init.lua)
   { on = [",", "m"], run = ["sort mtime --reverse=no", "linemode fecha"], desc = "Sort by modified time" },
   { on = [",", "M"], run = ["sort mtime --reverse=yes", "linemode fecha"], desc = "Sort by modified time (newest first)" },

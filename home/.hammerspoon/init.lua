@@ -141,3 +141,9 @@ mouseFollowsFocusFilter:subscribe(hs.window.filter.windowFocused, function(win)
         cursorSigueFoco(hs.window.focusedWindow() or win)
     end)
 end)
+
+-- ✦A (Hyper + A): abre btop en Rex (reemplaza Activity Monitor).
+-- ~/.config/rex/btop.sh crea (o reutiliza) la sesión "btop" y la trae al frente.
+hs.hotkey.bind({"cmd", "ctrl", "alt", "shift"}, "a", function()
+    hs.task.new(os.getenv("HOME") .. "/.config/rex/btop.sh", nil):start()
+end)

@@ -1,0 +1,211 @@
+diff --git a/src/client/response/video_details.rs b/src/client/response/video_details.rs
+index 10bd232..a89a80c 100644
+--- a/src/client/response/video_details.rs
++++ b/src/client/response/video_details.rs
+@@ -224,8 +224,14 @@ pub(crate) struct VideoOwner {
+ #[derive(Debug, Deserialize)]
+ #[serde(rename_all = "camelCase")]
+ pub(crate) struct VideoOwnerRenderer {
+-    pub title: TextComponent,
++    /// Missing on collaboration videos (several channels), see `navigation_endpoint`
++    pub title: Option<TextComponent>,
++    #[serde(default)]
+     pub thumbnail: Thumbnails,
++    /// Collaboration videos: dialog listing every collaborating channel
++    #[serde(default)]
++    #[serde_as(as = "DefaultOnError")]
++    pub navigation_endpoint: Option<CollabEndpoint>,
+     #[serde_as(as = "Option<Text>")]
+     pub subscriber_count_text: Option<String>,
+     #[serde(default)]
+@@ -233,6 +239,96 @@ pub(crate) struct VideoOwnerRenderer {
+     pub badges: Vec<ChannelBadge>,
+ }
+ 
++/// Collaborators dialog of a video made by several channels
++#[derive(Debug, Deserialize)]
++#[serde(rename_all = "camelCase")]
++pub(crate) struct CollabEndpoint {
++    pub show_dialog_command: CollabDialogCommand,
++}
++
++#[derive(Debug, Deserialize)]
++#[serde(rename_all = "camelCase")]
++pub(crate) struct CollabDialogCommand {
++    pub panel_loading_strategy: CollabLoadingStrategy,
++}
++
++#[derive(Debug, Deserialize)]
++#[serde(rename_all = "camelCase")]
++pub(crate) struct CollabLoadingStrategy {
++    pub inline_content: CollabInlineContent,
++}
++
++#[derive(Debug, Deserialize)]
++#[serde(rename_all = "camelCase")]
++pub(crate) struct CollabInlineContent {
++    pub dialog_view_model: CollabDialog,
++}
++
++#[derive(Debug, Deserialize)]
++#[serde(rename_all = "camelCase")]
++pub(crate) struct CollabDialog {
++    pub custom_content: CollabCustomContent,
++}
++
++#[derive(Debug, Deserialize)]
++#[serde(rename_all = "camelCase")]
++pub(crate) struct CollabCustomContent {
++    pub list_view_model: CollabList,
++}
++
++#[serde_as]
++#[derive(Debug, Deserialize)]
++#[serde(rename_all = "camelCase")]
++pub(crate) struct CollabList {
++    #[serde_as(as = "VecSkipError<_>")]
++    pub list_items: Vec<CollabListItem>,
++}
++
++#[derive(Debug, Deserialize)]
++#[serde(rename_all = "camelCase")]
++pub(crate) struct CollabListItem {
++    pub list_item_view_model: CollabChannel,
++}
++
++#[derive(Debug, Deserialize)]
++#[serde(rename_all = "camelCase")]
++pub(crate) struct CollabChannel {
++    pub title: CollabText,
++    pub subtitle: Option<CollabText>,
++}
++
++#[derive(Debug, Deserialize)]
++#[serde(rename_all = "camelCase")]
++pub(crate) struct CollabText {
++    pub content: String,
++    #[serde(default)]
++    pub command_runs: Vec<CollabCommandRun>,
++}
++
++#[derive(Debug, Deserialize)]
++#[serde(rename_all = "camelCase")]
++pub(crate) struct CollabCommandRun {
++    pub on_tap: CollabOnTap,
++}
++
++#[derive(Debug, Deserialize)]
++#[serde(rename_all = "camelCase")]
++pub(crate) struct CollabOnTap {
++    pub innertube_command: CollabCommand,
++}
++
++#[derive(Debug, Deserialize)]
++#[serde(rename_all = "camelCase")]
++pub(crate) struct CollabCommand {
++    pub browse_endpoint: Option<CollabBrowse>,
++}
++
++#[derive(Debug, Deserialize)]
++#[serde(rename_all = "camelCase")]
++pub(crate) struct CollabBrowse {
++    pub browse_id: String,
++}
++
+ /// Shows additional video metadata. Its only known use is for
+ /// the Creative Commonse License.
+ #[derive(Debug, Deserialize)]
+diff --git a/src/client/video_details.rs b/src/client/video_details.rs
+index d5529ef..ec356b4 100644
+--- a/src/client/video_details.rs
++++ b/src/client/video_details.rs
+@@ -214,7 +214,7 @@ impl MapResponse<VideoDetails> for response::VideoDetails {
+                 .into_token()
+         });
+ 
+-        let (owner, description, is_ccommons) = match secondary_info {
++        let (mut owner, description, is_ccommons) = match secondary_info {
+             Some(response::video_details::VideoResultsItem::VideoSecondaryInfoRenderer {
+                 owner,
+                 description,
+@@ -251,13 +251,14 @@ impl MapResponse<VideoDetails> for response::VideoDetails {
+             }
+         };
+ 
+-        let (channel_id, channel_name) = match owner.title {
+-            crate::serializer::text::TextComponent::Browse {
++        let mut collab_subscribers = None;
++        let (channel_id, channel_name) = match owner.title.take() {
++            Some(crate::serializer::text::TextComponent::Browse {
+                 text,
+                 page_type,
+                 browse_id,
+                 ..
+-            } => match page_type {
++            }) => match page_type {
+                 response::url_endpoint::PageType::Channel => (browse_id, text),
+                 _ => {
+                     return Err(ExtractionError::InvalidData(
+@@ -265,7 +266,52 @@ impl MapResponse<VideoDetails> for response::VideoDetails {
+                     ))
+                 }
+             },
+-            _ => return Err(ExtractionError::InvalidData("invalid channel link".into())),
++            Some(_) => return Err(ExtractionError::InvalidData("invalid channel link".into())),
++            // Collaboration video: use the first listed channel
++            None => {
++                let first = owner
++                    .navigation_endpoint
++                    .take()
++                    .and_then(|e| {
++                        e.show_dialog_command
++                            .panel_loading_strategy
++                            .inline_content
++                            .dialog_view_model
++                            .custom_content
++                            .list_view_model
++                            .list_items
++                            .into_iter()
++                            .next()
++                    })
++                    .map(|i| i.list_item_view_model)
++                    .ok_or_else(|| {
++                        ExtractionError::InvalidData("could not find channel".into())
++                    })?;
++                let id = first
++                    .title
++                    .command_runs
++                    .into_iter()
++                    .find_map(|r| r.on_tap.innertube_command.browse_endpoint)
++                    .map(|b| b.browse_id)
++                    .ok_or_else(|| {
++                        ExtractionError::InvalidData("invalid collaborator link".into())
++                    })?;
++                // Subtitle: `@handle • 5.79M subscribers`
++                collab_subscribers = first.subtitle.and_then(|s| {
++                    s.content
++                        .rsplit('•')
++                        .next()
++                        .map(|t| {
++                            t.chars()
++                                .filter(|c| !matches!(c, '\u{200e}' | '\u{2068}' | '\u{2069}'))
++                                .collect::<String>()
++                                .trim()
++                                .to_owned()
++                        })
++                        .filter(|t| t.chars().any(|c| c.is_ascii_digit()))
++                });
++                (id, first.title.content)
++            }
+         };
+ 
+         let visitor_data = self
+@@ -345,7 +391,7 @@ impl MapResponse<VideoDetails> for response::VideoDetails {
+                     name: channel_name,
+                     avatar: owner.thumbnail.into(),
+                     verification: owner.badges.into(),
+-                    subscriber_count: owner.subscriber_count_text.and_then(|txt| {
++                    subscriber_count: owner.subscriber_count_text.or(collab_subscribers).and_then(|txt| {
+                         util::parse_large_numstr_or_warn(&txt, ctx.lang, &mut warnings)
+                     }),
+                 },
