@@ -207,10 +207,10 @@ fzf_default_completion=expand-or-complete   # evita un bucle con el widget de ab
 source <(fzf --zsh)
 
 # Super Tab: acepta la sugerencia gris si está visible; si no, autocompleta.
-# Tras un espacio (`cd <Tab>`) lista las opciones, aunque haya sugerencia.
+# Tras un espacio o una / (`cd <Tab>`, `cd dir/<Tab>`) lista las opciones, aunque haya sugerencia.
 # `**<Tab>` sigue abriendo fzf. Debe ir después de fzf, que también asigna Tab.
 accept-suggestion-or-complete() {
-  if [[ -n $POSTDISPLAY && $LBUFFER != *'**' && $LBUFFER != *' ' ]]; then
+  if [[ -n $POSTDISPLAY && $LBUFFER != *'**' && $LBUFFER != *[' /'] ]]; then
     zle autosuggest-accept
   else
     zle fzf-completion
