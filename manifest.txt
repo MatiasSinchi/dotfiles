@@ -11,7 +11,6 @@
 .config/ghostty
 .config/fzf
 .config/fastfetch
-.config/linearmouse
 .config/mole
 .config/starship.toml
 .config/starship-picker.sh
