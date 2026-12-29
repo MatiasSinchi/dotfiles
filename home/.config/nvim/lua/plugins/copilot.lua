@@ -10,6 +10,9 @@ return {
       -- Por defecto el chat solo ve el texto que seleccionas (modo visual).
       -- Así también ve el archivo abierto en el editor de la izquierda.
       resources = { "selection", "buffer:active" },
+      -- Ctrl+L borraba el chat, y es la tecla de moverse a la ventana derecha.
+      -- Para borrarlo: <espacio>ax
+      mappings = { reset = { normal = "", insert = "" } },
     },
   },
 
