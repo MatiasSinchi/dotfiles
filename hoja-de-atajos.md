@@ -8,13 +8,12 @@
 
 **Remapeos**
 
-| Tecla                   | Acción                                              |
-| ----------------------- | --------------------------------------------------- |
-| `Caps`                  | Sola: `Esc` · con otra tecla: `Ctrl`                |
-| `Caps+N`                | `ñ` (en nvim con el menú abierto: siguiente opción) |
-| `Ctrl+H/J/K/L`          | Flechas ← ↓ ↑ → (en nvim pasan tal cual)            |
-| `Right Cmd` + tecla     | Hyper (`✦`): atajos de Raycast y Hammerspoon        |
-| `Page Up` / `Page Down` | Scroll corto                                        |
+| Tecla               | Acción                                              |
+| ------------------- | --------------------------------------------------- |
+| `Caps`              | Sola: `Esc` · con otra tecla: `Ctrl`                |
+| `Caps+N`            | `ñ` (en nvim con el menú abierto: siguiente opción) |
+| `Ctrl+H/J/K/L`      | Flechas ← ↓ ↑ → (en nvim pasan tal cual)            |
+| `Right Cmd` + tecla | Hyper (`✦`): atajos de Raycast y Hammerspoon        |
 
 **Si falla**
 
@@ -71,12 +70,13 @@
 | --------- | ------------------------- |
 | Principal | `~/.hammerspoon/init.lua` |
 
-| Tecla        | Acción                                           |
-| ------------ | ------------------------------------------------ |
-| `✦A`         | btop en su sesión de Rex                         |
-| `✦Y`         | Trae al frente la ventana de mpv                 |
-| `⌥Tab`       | Restaura o alterna las ventanas de la app activa |
-| `Ctrl+Cmd+R` | Recargar Hammerspoon                             |
+| Tecla                   | Acción                                                            |
+| ----------------------- | ----------------------------------------------------------------- |
+| `✦A`                    | btop en su sesión de Rex                                          |
+| `✦Y`                    | Trae al frente la ventana de mpv                                  |
+| `⌥Tab`                  | Restaura o alterna las ventanas de la app activa                  |
+| `Page Up` / `Page Down` | Scroll continuo en la ventana con foco (`scrollPagina.velocidad`) |
+| `Ctrl+Cmd+R`            | Recargar Hammerspoon                                              |
 
 ## Rex
 

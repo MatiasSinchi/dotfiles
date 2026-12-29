@@ -147,3 +147,70 @@ end)
 hs.hotkey.bind({"cmd", "ctrl", "alt", "shift"}, "a", function()
     hs.task.new(os.getenv("HOME") .. "/.config/rex/btop.sh", nil):start()
 end)
+
+-- Page Up / Page Down = scroll continuo mientras se mantiene la tecla.
+-- Manda píxeles (como un trackpad) y no clics de rueda, así que macOS no le aplica
+-- aceleración: velocidad constante, con arranque y frenado suaves.
+-- El scroll va a la ventana con foco aunque el cursor esté sobre otra (pantalla dividida).
+scrollPagina = {
+    velocidad = 1100, -- píxeles por segundo al mantener la tecla
+    arranque = 0.06,  -- segundos (aprox.) hasta tomar velocidad
+    frenado = 0.10,   -- segundos (aprox.) de deslizamiento al soltar
+    maximo = 20,      -- corta solo si nunca llega el aviso de tecla soltada
+}
+
+local sp = { v = 0, resto = 0, dir = 0 }
+
+-- Con el cursor dentro de la ventana con foco se respeta (elige el panel); si no, su centro.
+local function puntoDeScroll()
+    local pos = hs.mouse.absolutePosition()
+    local win = hs.window.focusedWindow()
+    if not win then return pos end
+    local f = win:frame()
+    if hs.geometry.point(pos):inside(f) then return pos end
+    return hs.geometry.rectMidPoint(f)
+end
+
+local function paso()
+    local ahora = hs.timer.absoluteTime() / 1e9
+    local dt = math.min(ahora - sp.t, 0.05)
+    sp.t = ahora
+    if sp.dir ~= 0 and ahora - sp.inicio > scrollPagina.maximo then sp.dir = 0 end
+
+    local meta = sp.dir * scrollPagina.velocidad
+    local tau = (sp.dir ~= 0 and scrollPagina.arranque or scrollPagina.frenado)
+    sp.v = meta + (sp.v - meta) * math.exp(-dt / tau)
+
+    sp.resto = sp.resto + sp.v * dt
+    local px = sp.resto >= 0 and math.floor(sp.resto) or math.ceil(sp.resto)
+    if px ~= 0 then
+        sp.resto = sp.resto - px
+        local ev = hs.eventtap.event.newScrollEvent({ 0, px }, {}, "pixel")
+        ev:location(sp.punto)
+        ev:post()
+    end
+    if sp.dir == 0 and math.abs(sp.v) < 15 then
+        sp.timer:stop()
+        sp.v, sp.resto = 0, 0
+    end
+end
+sp.timer = hs.timer.new(1 / 120, paso)
+
+function scrollPagina.empezar(dir) -- 1 = arriba, -1 = abajo
+    sp.dir = dir
+    sp.punto = puntoDeScroll()
+    sp.inicio = hs.timer.absoluteTime() / 1e9
+    if not sp.timer:running() then
+        sp.t = sp.inicio
+        sp.timer:start()
+    end
+end
+function scrollPagina.soltar(dir)
+    if sp.dir == dir then sp.dir = 0 end
+end
+
+for tecla, dir in pairs({ pageup = 1, pagedown = -1 }) do
+    hs.hotkey.bind({}, tecla,
+        function() scrollPagina.empezar(dir) end,
+        function() scrollPagina.soltar(dir) end)
+end
