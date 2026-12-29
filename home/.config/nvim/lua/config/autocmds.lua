@@ -88,3 +88,23 @@ vim.api.nvim_create_autocmd("BufReadPost", {
     end)
   end,
 })
+
+-- Pliegues al abrir un archivo desde la terminal (nvim archivo, Ctrl+F): LazyVim los calcula
+-- antes de que treesitter esté listo y quedan vacíos. Se recalculan una vez al terminar de cargar.
+vim.schedule(function()
+  if vim.wo.foldmethod == "expr" then
+    vim.cmd("silent! normal! zx")
+  end
+end)
+-- hoja-de-atajos.md se abre con cada app plegada (última línea del archivo). Al pasar a otro
+-- archivo en la misma ventana (gf), se vuelve al valor de LazyVim para que no salga plegado.
+vim.api.nvim_create_autocmd("BufWinLeave", {
+  pattern = "hoja-de-atajos.md",
+  callback = function() vim.wo.foldlevel = 99 end,
+})
+vim.api.nvim_create_autocmd("BufWinEnter", {
+  pattern = "hoja-de-atajos.md",
+  callback = function()
+    vim.schedule(function() vim.cmd("silent! normal! zx") end)
+  end,
+})

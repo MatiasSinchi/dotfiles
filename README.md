@@ -4,6 +4,7 @@ Karabiner -> Hammerspoon -> Raycast -> Rex -> zsh -> TUIs.
 
 - `home/` espejo de `$HOME` (solo lo listado en `manifest.txt`)
 - `raycast/` export `.rayconfig` (cifrado con contraseña; **guárdala en tu gestor de contraseñas**)
+- `hoja-de-atajos.md` atajos y rutas de configuración por app (copia; la original está en iCloud, `Personal/`)
 - `Brewfile` programas instalados (`brew bundle`)
 - `sync.sh` sistema -> repo (úsalo antes de cada commit)
 - `install.sh` repo -> sistema (Mac nueva; respalda lo reemplazado en `~/dotfiles-backup-<fecha>`)

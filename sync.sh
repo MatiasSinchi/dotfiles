@@ -15,4 +15,7 @@ command -v brew >/dev/null && brew bundle dump --force --file=Brewfile >/dev/nul
 # Raycast: se exporta a mano desde la app (Settings > Advanced > Export). Copia el más reciente.
 latest=$(ls -t "$HOME"/Documents/raycast_config/*.rayconfig 2>/dev/null | head -1 || true)
 [[ -n "${latest:-}" ]] && cp "$latest" raycast/raycast.rayconfig && echo "Raycast: $(basename "$latest")"
+# Hoja de atajos: vive en iCloud (que ya la lleva a otra Mac), así que install.sh no la toca.
+hoja="$HOME/Library/Mobile Documents/com~apple~CloudDocs/Personal/hoja-de-atajos.md"
+if [[ -e "$hoja" ]]; then cp "$hoja" . && echo "Hoja de atajos actualizada"; else echo "aviso: no existe $hoja (omitido)" >&2; fi
 echo "Listo. Revisa con: git -C ~/dotfiles status"
