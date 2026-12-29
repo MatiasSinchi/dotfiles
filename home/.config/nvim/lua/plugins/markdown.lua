@@ -31,4 +31,10 @@ return {
       },
     },
   },
+  {
+    -- Sin borde superior ni inferior en las tablas: el inferior se dibuja en la línea en
+    -- blanco de abajo, que queda fuera del pliegue y se ve suelto al plegar (za, zM).
+    "MeanderingProgrammer/render-markdown.nvim",
+    opts = { pipe_table = { border_enabled = false } },
+  },
 }

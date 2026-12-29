@@ -495,4 +495,4 @@
 | `~/dotfiles/install.sh`                                | Restaura en una Mac nueva      |
 | `brew update && brew upgrade --greedy && brew cleanup` | Actualiza todo                 |
 
-<!-- vim: set foldlevel=0 : -->
+<!-- vim: set foldlevel=0 nospell : -->

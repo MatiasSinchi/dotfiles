@@ -102,7 +102,8 @@ vim.api.nvim_create_autocmd("BufWinLeave", {
   pattern = "hoja-de-atajos.md",
   callback = function() vim.wo.foldlevel = 99 end,
 })
-vim.api.nvim_create_autocmd("BufWinEnter", {
+-- Al volver a la hoja, o si cambia por fuera mientras está abierta, se recalculan sus pliegues
+vim.api.nvim_create_autocmd({ "BufWinEnter", "FileChangedShellPost" }, {
   pattern = "hoja-de-atajos.md",
   callback = function()
     vim.schedule(function() vim.cmd("silent! normal! zx") end)
