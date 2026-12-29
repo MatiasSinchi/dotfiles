@@ -1,0 +1,7 @@
+font-family = "JetBrainsMono Nerd Font"
+font-size = 13
+theme = catppuccin-macchiato
+window-decoration = auto
+macos-titlebar-style = tabs
+background-blur-radius = 12
+background-opacity = 0.90

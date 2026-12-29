@@ -3,7 +3,8 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 bk="$HOME/dotfiles-backup-$(date +%Y%m%d-%H%M%S)"
-rsync -a --backup --backup-dir="$bk" --exclude-from=excludes.txt home/ "$HOME/"
+# --no-perms: git no guarda permisos de carpetas; sin esto, $HOME y ~/Library pasarían de 700 a 755.
+rsync -a --no-perms --backup --backup-dir="$bk" --exclude-from=excludes.txt home/ "$HOME/"
 echo "Restaurado. Copia de lo reemplazado (si había): $bk"
 echo "Siguientes pasos: brew bundle --file=Brewfile ; importar raycast/raycast.rayconfig en Raycast (pide la contraseña del export);"
 echo "recargar Hammerspoon y reiniciar Karabiner-Elements; gh auth login."

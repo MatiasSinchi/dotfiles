@@ -27,3 +27,5 @@
 .config/zsh
 .config/rex/btop.sh
 .local/bin/abrir
+# Ghostty: la conf real vive aquí; .config/ghostty solo tiene los temas (hoy se usa Rex)
+Library/Application Support/com.mitchellh.ghostty/config.ghostty
