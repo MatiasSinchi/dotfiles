@@ -69,10 +69,15 @@ if vim.fn.executable(karabiner_cli) == 1 then
   end
 end
 
--- PDF: cualquier .pdf que se abra en nvim (explorador de snacks, :e, fzf, etc.)
+-- PDF e imágenes: lo que se abra en nvim (explorador de snacks, :e, buscador, etc.)
 -- se abre en Preview de Apple y el buffer binario se descarta.
+-- SVG queda fuera a propósito: es texto y se edita en nvim.
 vim.api.nvim_create_autocmd("BufReadPost", {
-  pattern = "*.pdf",
+  pattern = {
+    "*.pdf",
+    "*.png", "*.jpg", "*.jpeg", "*.gif", "*.webp", "*.heic",
+    "*.heif", "*.bmp", "*.tif", "*.tiff", "*.avif", "*.ico",
+  },
   callback = function(ev)
     local file = vim.fn.fnamemodify(ev.file, ":p")
     vim.schedule(function()

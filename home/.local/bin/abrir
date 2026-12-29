@@ -1,8 +1,8 @@
 #!/bin/zsh
-# Abre cada argumento: los PDF en Preview de Apple, el resto en nvim.
+# Abre cada argumento: los PDF e imágenes en Preview de Apple, el resto en nvim.
 for f in "$@"; do
   case "${f:l}" in
-    *.pdf) open -a Preview "$f" ;;
+    *.(pdf|png|jpg|jpeg|gif|webp|heic|heif|bmp|tif|tiff|avif|ico)) open -a Preview "$f" ;;
     *) nvim "$f" ;;
   esac
 done

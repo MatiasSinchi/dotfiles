@@ -27,6 +27,13 @@ prepend_keymap = [
     "yank",
   ], desc = "Copy file to system clipboard" },
 
+  # f = buscar con fzf y saltar al elegido (lo que hacía z). y vuelve a ser yank (default)
+  { on = "f", run = "plugin fzf", desc = "Jump to a file via fzf" },
+  { on = "z", run = "noop" },
+
+  # F = filtrar la carpeta actual (lo que hacía f)
+  { on = "F", run = "filter --smart", desc = "Filter files" },
+
   # Quitar "Copy directory URL" (c D) del menú de ayuda
   { on = ["c", "D"], run = "noop" },
 

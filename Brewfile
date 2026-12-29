@@ -4,6 +4,8 @@ tap "thezoraiz/ascii-image-converter", "https://github.com/TheZoraiz/homebrew-as
 brew "bat"
 # Resource monitor. C++ version and continuation of bashtop and bpytop
 brew "btop"
+# Console version of 2048
+brew "c2048"
 # Core application library for C
 brew "glib"
 # Linux virtual machines
