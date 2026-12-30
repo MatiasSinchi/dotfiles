@@ -1,4 +1,5 @@
 tap "artginzburg/tap"
+tap "crmne/tap"
 tap "thezoraiz/ascii-image-converter", "https://github.com/TheZoraiz/homebrew-ascii-image-converter"
 # Clone of cat(1) with syntax highlighting and Git integration
 brew "bat"
@@ -118,6 +119,8 @@ cask "copilot-cli"
 cask "corelocationcli"
 # JetBrains Mono patched with Nerd Fonts developer icons
 cask "font-jetbrains-mono-nerd-font"
+# Neo-grotesque sans serif typeface for Latin, Greek and Cyrillic
+cask "font-roboto"
 # Terminal emulator that uses platform-native UI and GPU acceleration
 cask "ghostty"
 # Web browser
@@ -152,6 +155,8 @@ cask "visual-studio-code"
 cask "vorssaint"
 # Native desktop client for WhatsApp
 cask "whatsapp"
+# Native WhatsApp client
+cask "crmne/tap/zapfast", trusted: true
 vscode "angular.ng-template"
 vscode "anthropic.claude-code"
 vscode "beardedbear.beardedicons"

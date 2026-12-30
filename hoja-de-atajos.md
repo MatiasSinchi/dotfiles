@@ -418,6 +418,7 @@
 | Conf                 | Archivo                     |
 | -------------------- | --------------------------- |
 | mpv                  | `~/.config/mpv/mpv.conf`    |
+| Teclas de mpv        | `~/.config/mpv/input.conf`  |
 | Abrir YouTube rápido | `~/.config/mpv/ytdl-rapido` |
 | Comando `ver`        | `~/.local/bin/ver`          |
 
@@ -441,6 +442,7 @@
 | `9` `0` / `m`       | Volumen / silenciar                |
 | `<` `>` / `F8`      | Anterior y siguiente / ver la cola |
 | `⇧T`                | Siempre encima                     |
+| `c` / `G` `F`       | Subtítulos / agrandar y achicar    |
 
 **Si falla**
 
