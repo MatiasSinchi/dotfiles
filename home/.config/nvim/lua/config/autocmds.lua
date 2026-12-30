@@ -7,10 +7,10 @@
 -- Or remove existing autocmds by their group name (which is prefixed with `lazyvim_` for the defaults)
 -- e.g. vim.api.nvim_del_augroup_by_name("lazyvim_wrap_spell")
 
--- Karabiner: Ctrl+H/J/K/L se convierten en flechas en todo el sistema, salvo cuando
+-- Karabiner: Option+H/J/K/L se convierten en flechas en todo el sistema, salvo cuando
 -- nvim está activo en Rex. Nvim avisa con la variable "in_nvim" de Karabiner
--- (la regla "Rex + nvim: Ctrl+HJKL pasan..." está en karabiner.json).
--- Así <C-h/j/k/l> mueven entre ventanas en nvim y siguen siendo flechas en el shell.
+-- (la regla "Rex + nvim: Option+HJKL pasan..." está en karabiner.json).
+-- Así <A-j/k> mueven líneas en nvim y siguen siendo flechas en el shell.
 local karabiner_cli = "/opt/homebrew/bin/karabiner_cli"
 if vim.fn.executable(karabiner_cli) == 1 then
   local group = vim.api.nvim_create_augroup("karabiner_in_nvim", { clear = true })
@@ -33,34 +33,6 @@ if vim.fn.executable(karabiner_cli) == 1 then
   vim.api.nvim_create_autocmd("VimLeavePre", {
     group = group,
     callback = function() set_in_nvim(0, true) end,
-  })
-  -- Con el menú de autocompletado abierto, Karabiner deja pasar Ctrl+N
-  -- (siguiente opción). Cerrado, Ctrl+N sigue escribiendo ñ.
-  local function set_menu(value, sync)
-    local cmd = { karabiner_cli, "--set-variables", '{"nvim_menu":' .. value .. "}" }
-    if sync then
-      vim.fn.system(cmd)
-    else
-      vim.fn.jobstart(cmd, { detach = true })
-    end
-  end
-  vim.api.nvim_create_autocmd("User", {
-    group = group,
-    pattern = "BlinkCmpMenuOpen",
-    callback = function() set_menu(1) end,
-  })
-  vim.api.nvim_create_autocmd("User", {
-    group = group,
-    pattern = "BlinkCmpMenuClose",
-    callback = function() set_menu(0) end,
-  })
-  vim.api.nvim_create_autocmd({ "FocusLost", "VimSuspend", "InsertLeave" }, {
-    group = group,
-    callback = function() set_menu(0) end,
-  })
-  vim.api.nvim_create_autocmd("VimLeavePre", {
-    group = group,
-    callback = function() set_menu(0, true) end,
   })
   -- Cuando abres nvim sin archivo, LazyVim carga autocmds.lua en VeryLazy
   -- (después de VimEnter), así que el autocmd VimEnter no llega a dispararse.

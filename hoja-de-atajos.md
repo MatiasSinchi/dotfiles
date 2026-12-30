@@ -10,17 +10,18 @@
 
 | Tecla               | Acción                                              |
 | ------------------- | --------------------------------------------------- |
-| `Caps`              | Sola: `Esc` · con otra tecla: `Ctrl`                |
-| `Caps+N`            | `ñ` (en nvim con el menú abierto: siguiente opción) |
-| `Ctrl+H/J/K/L`      | Flechas ← ↓ ↑ → (en nvim pasan tal cual)            |
+| `Caps`              | `Esc`, al pulsar (para `Ctrl`, la tecla Ctrl)       |
+| `⌥N` / `⌥⇧N`        | `ñ` / `Ñ`                                           |
+| `⌥-`                | `->`                                                |
+| `⌥H/J/K/L`          | Flechas ← ↓ ↑ → (en nvim pasan tal cual)            |
 | `Right Cmd` + tecla | Hyper (`✦`): atajos de Raycast y Hammerspoon        |
 
 **Si falla**
 
 | Síntoma                           | Arreglo                                             |
 | --------------------------------- | --------------------------------------------------- |
-| `Ctrl+HJKL` no son flechas en zsh | `karabiner_cli --set-variables '{"in_nvim":0}'`     |
-| `Ctrl+HJKL` son flechas en nvim   | Cambia de panel y vuelve (nvim avisa al tomar foco) |
+| `⌥HJKL` no son flechas en zsh     | `karabiner_cli --set-variables '{"in_nvim":0}'`     |
+| `⌥HJKL` son flechas en nvim       | Cambia de panel y vuelve (nvim avisa al tomar foco) |
 
 ## Raycast
 
@@ -247,8 +248,9 @@
 
 | Tecla                        | Acción                                                  |
 | ---------------------------- | ------------------------------------------------------- |
-| `Caps+H/J/K/L`               | Normal: cambiar de ventana · otros modos: salir y mover |
-| `Caps+O`                     | Normal: volver atrás · otros modos: salir y abrir línea |
+| `Caps`                       | Salir de insert, visual y menús (única forma)           |
+| `Ctrl+H/J/K/L`               | Cambiar de ventana                                      |
+| `⌥J` / `⌥K`                  | Mover la línea abajo / arriba                           |
 | `U`                          | Rehacer                                                 |
 | `x` / `X`                    | Borrar un carácter sin copiarlo                         |
 | `Tab`                        | Aceptar la sugerencia                                   |
@@ -466,11 +468,20 @@
 
 ## Claude y Copilot
 
-| Conf                  | Archivo                     |
-| --------------------- | --------------------------- |
-| Claude: instrucciones | `~/.claude/CLAUDE.md`       |
-| Claude: ajustes       | `~/.claude/settings.json`   |
-| Copilot CLI           | `~/.config/github-copilot/` |
+| Conf                   | Archivo                     |
+| ---------------------- | --------------------------- |
+| Claude: instrucciones  | `~/.claude/CLAUDE.md`       |
+| Claude: ajustes        | `~/.claude/settings.json`   |
+| Copilot CLI            | `~/.config/github-copilot/` |
+
+**Claude Code**
+
+| Tecla    | Acción                                                                                |
+| -------- | ------------------------------------------------------------------------------------- |
+| `Caps`   | Salir de insert                                                                       |
+| `Ctrl+C` | Interrumpir; si no hace nada, borra el prompt (`↑` lo recupera) y otra vez, salir     |
+| `Ctrl+W` | Borrar la palabra anterior (en insert)                                                |
+| `Ctrl+G` | Escribir el prompt en nvim (`:wq` vuelve con el texto, sin enviar)                    |
 
 ## Ghostty, fastfetch y mole
 

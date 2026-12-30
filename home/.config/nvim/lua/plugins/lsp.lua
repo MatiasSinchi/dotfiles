@@ -8,9 +8,6 @@ return {
       -- cuando el archivo cambia antes de responder. ("vue" ya venía excluido por LazyVim)
       inlay_hints = { exclude = { "vue", "go" } },
       servers = {
-        -- Libera Ctrl+K en insert: Caps+K sale de insert y sube (ver config/keymaps.lua).
-        -- La firma de la función sigue en gK (modo normal).
-        ["*"] = { keys = { { "<c-k>", false, mode = "i" } } },
         angularls = {
           root_dir = function(bufnr, on_dir)
             local root = vim.fs.root(bufnr, { "angular.json", "nx.json" })

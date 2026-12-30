@@ -29,46 +29,60 @@
                         ]
                     },
                     {
-                        "description": "Rex + nvim: Ctrl+N pasa sin escribir ñ solo con el autocompletado abierto",
+                        "description": "Option + N escribe ñ (con Shift: Ñ)",
                         "manipulators": [
                             {
-                                "conditions": [
-                                    {
-                                        "bundle_identifiers": [
-                                            "^com\\.superlogical\\.rex$"
-                                        ],
-                                        "type": "frontmost_application_if"
-                                    },
-                                    {
-                                        "name": "nvim_menu",
-                                        "type": "variable_if",
-                                        "value": 1
-                                    }
-                                ],
                                 "from": {
                                     "key_code": "n",
-                                    "modifiers": {
-                                        "mandatory": ["left_control"],
-                                        "optional": ["any"]
-                                    }
+                                    "modifiers": { "mandatory": ["left_option", "shift"] }
                                 },
                                 "to": [
                                     {
                                         "key_code": "n",
-                                        "modifiers": ["left_control"]
+                                        "modifiers": ["right_option"]
+                                    },
+                                    {
+                                        "key_code": "n",
+                                        "modifiers": ["left_shift"]
                                     }
                                 ],
                                 "type": "basic"
-                            }
-                        ]
-                    },
-                    {
-                        "description": "Caps Lock + N escribe ñ",
-                        "manipulators": [
+                            },
                             {
                                 "from": {
                                     "key_code": "n",
-                                    "modifiers": { "mandatory": ["left_control"] }
+                                    "modifiers": { "mandatory": ["left_option"] }
+                                },
+                                "to": [
+                                    {
+                                        "key_code": "n",
+                                        "modifiers": ["right_option"]
+                                    },
+                                    { "key_code": "n" }
+                                ],
+                                "type": "basic"
+                            },
+                            {
+                                "from": {
+                                    "key_code": "n",
+                                    "modifiers": { "mandatory": ["right_option", "shift"] }
+                                },
+                                "to": [
+                                    {
+                                        "key_code": "n",
+                                        "modifiers": ["left_option"]
+                                    },
+                                    {
+                                        "key_code": "n",
+                                        "modifiers": ["left_shift"]
+                                    }
+                                ],
+                                "type": "basic"
+                            },
+                            {
+                                "from": {
+                                    "key_code": "n",
+                                    "modifiers": { "mandatory": ["right_option"] }
                                 },
                                 "to": [
                                     {
@@ -76,6 +90,28 @@
                                         "modifiers": ["left_option"]
                                     },
                                     { "key_code": "n" }
+                                ],
+                                "type": "basic"
+                            }
+                        ]
+                    },
+                    {
+                        "description": "Option + - escribe ->",
+                        "manipulators": [
+                            {
+                                "from": {
+                                    "key_code": "hyphen",
+                                    "modifiers": {
+                                        "mandatory": ["option"],
+                                        "optional": ["caps_lock"]
+                                    }
+                                },
+                                "to": [
+                                    { "key_code": "hyphen" },
+                                    {
+                                        "key_code": "period",
+                                        "modifiers": ["left_shift"]
+                                    }
                                 ],
                                 "type": "basic"
                             }
@@ -209,7 +245,7 @@
                         ]
                     },
                     {
-                        "description": "Rex + nvim: Ctrl+HJKL pasan sin convertirse en flechas (nvim avisa con la variable in_nvim)",
+                        "description": "Rex + nvim: Option+HJKL pasan sin convertirse en flechas (nvim avisa con la variable in_nvim)",
                         "manipulators": [
                             {
                                 "conditions": [
@@ -228,14 +264,14 @@
                                 "from": {
                                     "key_code": "h",
                                     "modifiers": {
-                                        "mandatory": ["left_control"],
-                                        "optional": ["any"]
+                                        "mandatory": ["left_option"],
+                                        "optional": ["shift", "caps_lock"]
                                     }
                                 },
                                 "to": [
                                     {
                                         "key_code": "h",
-                                        "modifiers": ["left_control"]
+                                        "modifiers": ["left_option"]
                                     }
                                 ],
                                 "type": "basic"
@@ -257,14 +293,14 @@
                                 "from": {
                                     "key_code": "j",
                                     "modifiers": {
-                                        "mandatory": ["left_control"],
-                                        "optional": ["any"]
+                                        "mandatory": ["left_option"],
+                                        "optional": ["shift", "caps_lock"]
                                     }
                                 },
                                 "to": [
                                     {
                                         "key_code": "j",
-                                        "modifiers": ["left_control"]
+                                        "modifiers": ["left_option"]
                                     }
                                 ],
                                 "type": "basic"
@@ -286,14 +322,14 @@
                                 "from": {
                                     "key_code": "k",
                                     "modifiers": {
-                                        "mandatory": ["left_control"],
-                                        "optional": ["any"]
+                                        "mandatory": ["left_option"],
+                                        "optional": ["shift", "caps_lock"]
                                     }
                                 },
                                 "to": [
                                     {
                                         "key_code": "k",
-                                        "modifiers": ["left_control"]
+                                        "modifiers": ["left_option"]
                                     }
                                 ],
                                 "type": "basic"
@@ -315,14 +351,14 @@
                                 "from": {
                                     "key_code": "l",
                                     "modifiers": {
-                                        "mandatory": ["left_control"],
-                                        "optional": ["any"]
+                                        "mandatory": ["left_option"],
+                                        "optional": ["shift", "caps_lock"]
                                     }
                                 },
                                 "to": [
                                     {
                                         "key_code": "l",
-                                        "modifiers": ["left_control"]
+                                        "modifiers": ["left_option"]
                                     }
                                 ],
                                 "type": "basic"
@@ -330,14 +366,14 @@
                         ]
                     },
                     {
-                        "description": "Ctrl + HJKL como flechas (modo Vim)",
+                        "description": "Option + HJKL como flechas (con Shift selecciona)",
                         "manipulators": [
                             {
                                 "from": {
                                     "key_code": "h",
                                     "modifiers": {
-                                        "mandatory": ["left_control"],
-                                        "optional": ["any"]
+                                        "mandatory": ["left_option"],
+                                        "optional": ["shift", "caps_lock"]
                                     }
                                 },
                                 "to": [{ "key_code": "left_arrow" }],
@@ -347,8 +383,8 @@
                                 "from": {
                                     "key_code": "j",
                                     "modifiers": {
-                                        "mandatory": ["left_control"],
-                                        "optional": ["any"]
+                                        "mandatory": ["left_option"],
+                                        "optional": ["shift", "caps_lock"]
                                     }
                                 },
                                 "to": [{ "key_code": "down_arrow" }],
@@ -358,8 +394,8 @@
                                 "from": {
                                     "key_code": "k",
                                     "modifiers": {
-                                        "mandatory": ["left_control"],
-                                        "optional": ["any"]
+                                        "mandatory": ["left_option"],
+                                        "optional": ["shift", "caps_lock"]
                                     }
                                 },
                                 "to": [{ "key_code": "up_arrow" }],
@@ -369,8 +405,8 @@
                                 "from": {
                                     "key_code": "l",
                                     "modifiers": {
-                                        "mandatory": ["left_control"],
-                                        "optional": ["any"]
+                                        "mandatory": ["left_option"],
+                                        "optional": ["shift", "caps_lock"]
                                     }
                                 },
                                 "to": [{ "key_code": "right_arrow" }],
@@ -397,13 +433,34 @@
                             {
                                 "from": {
                                     "key_code": "period",
-                                    "modifiers": { "mandatory": ["right_command", "right_control", "right_option", "right_shift"] }
+                                    "modifiers": {
+                                        "mandatory": ["right_command", "right_control", "right_option", "right_shift", "left_shift"],
+                                        "optional": ["any"]
+                                    }
                                 },
                                 "to": [
                                     {
                                         "key_code": "period",
                                         "modifiers": ["right_command", "right_control", "right_option"]
+                                    },
+                                    { "key_code": "vk_none" }
+                                ],
+                                "type": "basic"
+                            },
+                            {
+                                "from": {
+                                    "key_code": "period",
+                                    "modifiers": {
+                                        "mandatory": ["right_command", "right_control", "right_option", "right_shift"],
+                                        "optional": ["any"]
                                     }
+                                },
+                                "to": [
+                                    {
+                                        "key_code": "period",
+                                        "modifiers": ["right_command", "right_control", "right_option"]
+                                    },
+                                    { "key_code": "vk_none" }
                                 ],
                                 "type": "basic"
                             },
@@ -541,15 +598,35 @@
                         ]
                     },
                     {
-                        "description": "Change caps_lock to left_control if pressed with other keys, change caps_lock to escape if pressed alone.",
+                        "description": "Punto: se suelta al instante para que Hyper no dispare sysdiagnose (⌃⌥⇧⌘.)",
+                        "manipulators": [
+                            {
+                                "from": {
+                                    "key_code": "period",
+                                    "modifiers": { "optional": ["any"] }
+                                },
+                                "to": [
+                                    { "key_code": "period" },
+                                    { "key_code": "vk_none" }
+                                ],
+                                "type": "basic"
+                            }
+                        ]
+                    },
+                    {
+                        "description": "Caps Lock = Esc al pulsar (una sola función, sin Ctrl)",
                         "manipulators": [
                             {
                                 "from": {
                                     "key_code": "caps_lock",
                                     "modifiers": { "optional": ["any"] }
                                 },
-                                "to": [{ "key_code": "left_control" }],
-                                "to_if_alone": [{ "key_code": "escape" }],
+                                "to": [
+                                    {
+                                        "key_code": "escape",
+                                        "repeat": false
+                                    }
+                                ],
                                 "type": "basic"
                             }
                         ]

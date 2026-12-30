@@ -67,14 +67,3 @@ local ok, wk = pcall(require, "which-key")
 if ok then
   wk.add({ { "<leader>h", group = "historial" } })
 end
-
--- Caps es Esc (tocada) y Ctrl (con otra tecla), así que Caps + h/j/k/l/o llega siempre
--- como Ctrl. Qué significa lo decide el modo, no la velocidad:
---   normal: Ctrl de verdad (cambiar de ventana; Ctrl+O vuelve atrás)
---   resto:  Esc y la letra (salir de insert/visual y moverse, u abrir línea con o)
-for _, key in ipairs({ "h", "j", "k", "l", "o" }) do
-  local lhs = "<C-" .. key .. ">"
-  vim.keymap.set({ "i", "v", "o" }, lhs, "<Esc>" .. key, { remap = true, desc = "Esc y " .. key })
-  -- en la línea de comandos, <Esc> dentro de un mapeo ejecutaría el comando; <C-c> lo cancela
-  vim.keymap.set("c", lhs, "<C-c>" .. key, { remap = true, desc = "Cancelar y " .. key })
-end
