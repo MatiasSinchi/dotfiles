@@ -1,6 +1,7 @@
 launch_command: loadpage library ;; flush ;; history clear ;; key Esc 0 ;; key Up 0 ;; key Up 0 ;; key Left 0 ;; key Enter 0
 video:
 - Play video: parrun ${video-player} '${embed-url}'
+- Copy URL link: copy https://youtu.be/${id}
 - Open in browser: parrun ${browser} '${url}'
 - Reload updated video: rmcache ${id} ;; video ${id}
 - Play audio: mpv stop ;; resume ;; mpv sprop loop-file no ;; mpv loadfile '${embed-url}' ;; echo mpv Player started
@@ -13,6 +14,7 @@ video:
 - 'Mode: ${provider}': switchprovider
 saved_video:
 - '[Offline] Play saved file': parrun ${video-player} '${offline-path}' --force-window
+- Copy URL link: copy https://youtu.be/${id}
 - Open in browser: parrun ${browser} '${url}'
 - Reload updated video: rmcache ${id} ;; video ${id}
 - '[Offline] Play saved file (audio)': mpv stop ;; resume ;; mpv sprop loop-file no ;; mpv loadfile '${offline-path}' ;; echo mpv Player started

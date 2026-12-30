@@ -22,9 +22,9 @@ api_key: YOUR API KEY HERE
 shell: sh
 legacy_input_handling: false
 env:
-  browser: open -a Safari
   save-path: ~/.local/share/youtube-tui/saved/
-  video-player: mpv
   terminal-emulator: open -a Terminal
-  youtube-downloader: yt-dlp
+  video-player: mpv
   download-path: ~/Downloads/%(title)s-%(id)s.%(ext)s
+  browser: open -a Safari
+  youtube-downloader: yt-dlp

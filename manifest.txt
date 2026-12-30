@@ -26,7 +26,7 @@
 .local/share/youtube-tui/subscriptions.json
 # Archivos de los que dependen zsh, fzf, Rex y Hammerspoon
 .config/zsh
-.config/rex/btop.sh
+.config/rex/btop.sh .config/rex/yazi.sh
 .local/bin/abrir
 # Ghostty: la conf real vive aquí; .config/ghostty solo tiene los temas (hoy se usa Rex)
 Library/Application Support/com.mitchellh.ghostty/config.ghostty

@@ -148,6 +148,12 @@ hs.hotkey.bind({"cmd", "ctrl", "alt", "shift"}, "a", function()
     hs.task.new(os.getenv("HOME") .. "/.config/rex/btop.sh", nil):start()
 end)
 
+-- ✦F (Hyper + F): abre yazi en Rex (antes lo usaba Raycast).
+-- ~/.config/rex/yazi.sh crea (o reutiliza) la sesión "yazi" y la trae al frente.
+hs.hotkey.bind({"cmd", "ctrl", "alt", "shift"}, "f", function()
+    hs.task.new(os.getenv("HOME") .. "/.config/rex/yazi.sh", nil):start()
+end)
+
 -- Page Up / Page Down = scroll continuo mientras se mantiene la tecla.
 -- Manda píxeles (como un trackpad) y no clics de rueda, así que macOS no le aplica
 -- aceleración: velocidad constante, con arranque y frenado suaves.
