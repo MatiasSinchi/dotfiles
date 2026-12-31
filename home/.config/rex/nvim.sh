@@ -2,7 +2,7 @@
 # El nvim único de Rex: una sesión "nvim" con un nvim escuchando en un socket.
 #   nvim.sh            -> trae al frente la sesión (la crea con `nvim .` en ~ si no existe).
 #   nvim.sh ARCHIVOS.. -> abre los archivos en ESE nvim (no lanza otro) y trae la sesión al frente.
-# Lo usan Hyper+N (Hammerspoon), el alias `nv` (terminal), yazi y Nvim.app (vía nvim-rex).
+# Lo usan Hyper+V (Hammerspoon), el alias `nv` (terminal), yazi y Nvim.app (vía nvim-rex).
 # Rutas relativas se resuelven contra la carpeta desde donde se llama.
 export PATH="/opt/homebrew/bin:/usr/bin:/bin"
 unset REX_BLOCK REX_SESSION

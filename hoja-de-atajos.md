@@ -75,7 +75,7 @@
 | ----------------------- | ----------------------------------------------------------------- |
 | `✦A`                    | btop en su sesión de Rex                                          |
 | `✦F`                    | yazi en su sesión de Rex                                          |
-| `✦N`                    | nvim único en su sesión de Rex (`nvim .` en ~); si ya existe, lo trae |
+| `✦V`                    | nvim único en su sesión de Rex (`nvim .` en ~); si ya existe, lo trae |
 | `✦Y`                    | Trae al frente la ventana de mpv                                  |
 | `⌥Tab`                  | Restaura o alterna las ventanas de la app activa                  |
 | `Page Up` / `Page Down` | Scroll continuo en la ventana con foco (`scrollPagina.velocidad`) |
