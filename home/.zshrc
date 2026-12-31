@@ -131,6 +131,8 @@ alias lt="lsd --tree"
 
 # Editores
 alias n="nvim ."
+# nv ARCHIVOS: los abre en el nvim único de Rex (sesión "nvim"); sin argumentos solo lo trae al frente
+alias nv="$HOME/.config/rex/nvim.sh"
 alias vsc="code ."
 
 # Configuración

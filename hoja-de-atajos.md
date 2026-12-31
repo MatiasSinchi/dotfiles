@@ -74,6 +74,8 @@
 | Tecla                   | Acción                                                            |
 | ----------------------- | ----------------------------------------------------------------- |
 | `✦A`                    | btop en su sesión de Rex                                          |
+| `✦F`                    | yazi en su sesión de Rex                                          |
+| `✦N`                    | nvim único en su sesión de Rex (`nvim .` en ~); si ya existe, lo trae |
 | `✦Y`                    | Trae al frente la ventana de mpv                                  |
 | `⌥Tab`                  | Restaura o alterna las ventanas de la app activa                  |
 | `Page Up` / `Page Down` | Scroll continuo en la ventana con foco (`scrollPagina.velocidad`) |
@@ -145,6 +147,7 @@
 | `nvcfg` / `vcfg`                             | Editar la conf de nvim / vim                       |
 | `h` `repos` `jrdev` `uni` `icloud` `.config` | Ir a esa carpeta                                   |
 | `n` / `vsc`                                  | nvim / VS Code en la carpeta actual                |
+| `nv` archivos…                               | abre los archivos en el nvim único de Rex          |
 | `ls` `ll` `la` `lt`                          | `lsd`: normal, detalle, ocultos, árbol             |
 | `rm`                                         | Papelera; sin `-r` ni `-f` (el real: `command rm`) |
 | `l` `y` `top` `ld` `yt`                      | lazygit, yazi, btop, lazydocker, youtube-tui       |

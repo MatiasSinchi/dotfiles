@@ -29,7 +29,9 @@
 .config/zsh
 .config/rex/btop.sh
 .config/rex/yazi.sh
+.config/rex/nvim.sh
 .local/bin/abrir
+.local/bin/nvim-rex
 # Ghostty: la conf real vive aquí; .config/ghostty solo tiene los temas (hoy se usa Rex)
 Library/Application Support/com.mitchellh.ghostty/config.ghostty
 # Claude Code: modo vim, tema, idioma y hooks (solo este archivo; el resto de ~/.claude es privado)

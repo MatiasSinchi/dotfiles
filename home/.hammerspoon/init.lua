@@ -154,6 +154,12 @@ hs.hotkey.bind({"cmd", "ctrl", "alt", "shift"}, "f", function()
     hs.task.new(os.getenv("HOME") .. "/.config/rex/yazi.sh", nil):start()
 end)
 
+-- ✦N (Hyper + N): abre nvim en Rex, ejecutando `nvim .` desde la carpeta personal.
+-- ~/.config/rex/nvim.sh crea (o reutiliza) la sesión "nvim" y la trae al frente.
+hs.hotkey.bind({"cmd", "ctrl", "alt", "shift"}, "n", function()
+    hs.task.new(os.getenv("HOME") .. "/.config/rex/nvim.sh", nil):start()
+end)
+
 -- Page Up / Page Down = scroll continuo mientras se mantiene la tecla.
 -- Manda píxeles (como un trackpad) y no clics de rueda, así que macOS no le aplica
 -- aceleración: velocidad constante, con arranque y frenado suaves.

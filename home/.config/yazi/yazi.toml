@@ -1,9 +1,10 @@
-# Abrir archivos de texto con nvim (LazyVim) en vez de vi/vim.
+# Abrir archivos de texto en el nvim único de Rex (sesión "nvim", ver ~/.config/rex/nvim.sh):
+# los manda a ese nvim ya corriendo y cambia a su sesión. Si no existe, lo crea.
 # Se define aquí y no con $EDITOR porque yazi abierto desde Rex (cmd+shift+y)
 # no lee ~/.zshrc y caía a vi.
 [opener]
 edit = [
-  { run = 'nvim %s', desc = "nvim (LazyVim)", block = true, for = "unix" },
+  { run = '"$HOME/.config/rex/nvim.sh" %s', desc = "nvim (sesión nvim de Rex)", orphan = true, for = "unix" },
 ]
 preview = [
   { run = 'open -a Preview %s', desc = "Preview (Apple)", for = "macos" },

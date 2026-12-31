@@ -1,0 +1,3 @@
+#!/bin/zsh
+# Lo llama Nvim.app (archivos abiertos desde Finder): los manda al nvim único de Rex.
+exec "$HOME/.config/rex/nvim.sh" "$@"

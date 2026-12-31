@@ -1,8 +1,12 @@
 #!/bin/zsh
-# Abre cada argumento: los PDF e imágenes en Preview de Apple, el resto en nvim.
+# Abre cada argumento: los PDF e imágenes en Preview de Apple, el resto en el nvim único de Rex
+# (ver ~/.config/rex/nvim.sh): se abren juntos en una sola llamada.
+texto=()
 for f in "$@"; do
   case "${f:l}" in
     *.(pdf|png|jpg|jpeg|gif|webp|heic|heif|bmp|tif|tiff|avif|ico)) open -a Preview "$f" ;;
-    *) nvim "$f" ;;
+    *) texto+=("$f") ;;
   esac
 done
+(( $#texto )) && "$HOME/.config/rex/nvim.sh" "${texto[@]}"
+exit 0
