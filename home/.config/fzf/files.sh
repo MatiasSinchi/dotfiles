@@ -1,28 +1,35 @@
-#!/bin/sh
+#!/usr/bin/env bash
 # Lista archivos (f) o carpetas (d) para fzf. Uso: files.sh [f|d]
 # Lo usan FZF_DEFAULT_COMMAND, Ctrl+F (archivos) y Ctrl+D (carpetas) de ~/.zshrc.
 #
-# - Siempre se excluyen carpetas pesadas o sin interés (en cualquier nivel).
-# - Solo cuando estás en ~ se excluyen además carpetas de caché/apps del home
-#   (con "/" delante = solo en la raíz de la búsqueda) y se agrega iCloud Drive,
-#   que está en ~/iCloud (symlink) y fd no entraría solo.
+# - Las exclusiones salen de ~/.config/fzf/excludes.txt (la misma lista que usa nvim):
+#   [always] en cualquier nivel; [home] solo cuando estás en ~ ("/" delante = solo en la
+#   raíz de la búsqueda). Cambia la lista ahí, no aquí.
+# - Solo cuando estás en ~ se agrega además iCloud Drive, que está en ~/iCloud
+#   (symlink) y fd no entraría solo.
 type="${1:-f}"
+EXCL="$HOME/.config/fzf/excludes.txt"
 
-base() {
-  fd --type "$type" --hidden \
-    --exclude .git --exclude node_modules --exclude Library --exclude .Trash \
-    --exclude .cache --exclude .npm --exclude .nvm --exclude .pnpm-store \
-    --exclude .gradle --exclude .pub-cache --exclude .docker --exclude .oh-my-zsh \
-    --exclude flutter --exclude .DS_Store "$@"
+# Imprime las exclusiones de una sección de excludes.txt, una por línea.
+section() {
+  awk -v s="$1" '
+    /^[[:space:]]*(#|$)/ { next }
+    /^\[.*\]$/ { cur = substr($0, 2, length($0) - 2); next }
+    cur == s { print }
+  ' "$EXCL"
 }
 
-if [ "$PWD" = "$HOME" ]; then
-  base \
-    --exclude /.local --exclude /.tldrc --exclude /.vscode --exclude /.codex \
-    --exclude /.dotnet --exclude /.p2 --exclude /.m2 --exclude /.claude \
-    --exclude /.venvs --exclude /.sqldeveloper --exclude /.oraclesqldeveloperdatamodeler \
-    --exclude /Movies --exclude /Applications
-  [ -d "$HOME/iCloud" ] && base . iCloud
-else
-  base
+# Convierte las exclusiones de una sección en el array global `args` (--exclude X ...).
+load() {
+  local e
+  while IFS= read -r e; do args+=(--exclude "$e"); done < <(section "$1")
+}
+
+args=()
+load always
+[ "$PWD" = "$HOME" ] && load home
+
+fd --type "$type" --hidden "${args[@]}"
+if [ "$PWD" = "$HOME" ] && [ -d "$HOME/iCloud" ]; then
+  fd --type "$type" --hidden "${args[@]}" . iCloud
 fi

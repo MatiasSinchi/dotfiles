@@ -47,8 +47,52 @@ return {
       end,
       desc = "Find Files (raíz del repo)",
     },
+
+    -- Grupo <espacio>S "scratch notas". Las notas se guardan solas en
+    -- ~/.local/share/nvim/scratch. LazyVim ya trae <espacio>. (nota rápida, sigue
+    -- funcionando pero oculta en el menú) y <espacio>S (selector); este último se
+    -- desactiva aquí porque ahora S es un grupo y el selector pasa a <espacio>SS.
+    { "<leader>S", false },
+    {
+      "<leader>S.",
+      function()
+        Snacks.scratch()
+      end,
+      desc = "Nota rápida (abrir/cerrar; con número, otra nota)",
+    },
+    {
+      "<leader>SS",
+      function()
+        Snacks.scratch.select()
+      end,
+      desc = "Buscar scratch",
+    },
+    {
+      "<leader>Sm",
+      function()
+        -- misma nota en cualquier carpeta o rama (la rápida es una por proyecto)
+        Snacks.scratch({ name = "Notas", ft = "markdown", filekey = { cwd = false, branch = false } })
+      end,
+      desc = "Nota global (markdown)",
+    },
   },
   opts = {
+    -- Buscador de archivos (<leader><space>, <leader>ff): excluye carpetas pesadas
+    -- (Library, Movies, go/pkg…). Lista en lua/config/excludes.lua; las exclusiones
+    -- solo de ~ se aplican únicamente cuando la búsqueda empieza en el home.
+    picker = {
+      sources = {
+        files = {
+          config = function(opts)
+            opts.exclude = vim.list_extend(
+              vim.deepcopy(opts.exclude or {}),
+              require("config.excludes").for_cwd(opts.cwd)
+            )
+            return opts
+          end,
+        },
+      },
+    },
     -- nvim . ya no abre el explorador solo (<leader>e sigue funcionando).
     -- Para volver al comportamiento anterior: replace_netrw = true.
     explorer = { replace_netrw = false },

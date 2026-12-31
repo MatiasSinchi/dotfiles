@@ -1,0 +1,39 @@
+# Exclusiones de búsqueda de archivos: UNA sola lista para
+#   - fzf:  ~/.config/fzf/files.sh   (Ctrl+F / Ctrl+D)
+#   - nvim: ~/.config/nvim/lua/config/excludes.lua  (<leader><space>, <leader>ff, buscador del explorador)
+# Una exclusión por línea. Líneas con # o vacías se ignoran.
+
+# En cualquier nivel.
+[always]
+.git
+node_modules
+Library
+.Trash
+.cache
+.npm
+.nvm
+.pnpm-store
+.gradle
+.pub-cache
+.docker
+.oh-my-zsh
+flutter
+.DS_Store
+
+# Solo cuando la búsqueda empieza en ~ ("/" delante = solo en la raíz de la búsqueda).
+[home]
+/.local
+/.tldrc
+/.vscode
+/.codex
+/.dotnet
+/.p2
+/.m2
+/.claude
+/.venvs
+/.sqldeveloper
+/.oraclesqldeveloperdatamodeler
+/Movies
+/Applications
+# caché de módulos de Go (~19k archivos)
+/go/pkg

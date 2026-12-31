@@ -283,6 +283,20 @@
 | `<espacio>bd` / `<espacio>bo` | Cerrar este / los otros     |
 | `<espacio>-` / `<espacio>\|`  | Dividir abajo / derecha     |
 | `<espacio>wd` / `<espacio>qq` | Cerrar ventana / salir      |
+| `<espacio>1` … `<espacio>5`   | Ir a la tab 1 … 5 (números de arriba a la derecha; ocultos en el menú) |
+| `gt` / `gT`                   | Tab siguiente / anterior    |
+
+**Scratch notas** (`<espacio>S`, se guardan solas)
+
+| Tecla                | Acción                                                  |
+| -------------------- | ------------------------------------------------------- |
+| `<espacio>S.`        | Nota rápida, una por proyecto (con número: otra nota). También `<espacio>.` |
+| `<espacio>SS`        | Buscar entre todos los scratch                          |
+| `<espacio>Sm`        | Nota global en markdown (la misma en cualquier carpeta) |
+
+**Menú de `<espacio>`**: orden fijo (buscar, buffer, ventanas, tabs, código, git, historial, Copilot, scratch, ui, sesión, debug).
+Ocultos pero activos: `<espacio><espacio>`, `<espacio>.`, `<espacio>1…5`, `` <espacio>` ``, `<espacio>-`, `<espacio>|`, `<espacio>l`, `<espacio>L`.
+Se configura en `~/.config/nvim/lua/plugins/which-key.lua`.
 
 **Código**
 
@@ -305,7 +319,7 @@
 | `<espacio>gb` / `<espacio>gB`           | Blame / abrir en GitHub                     |
 | `<espacio>aa` / `<espacio>ax`           | Chat de Copilot / borrarlo (`Ctrl+S` envía) |
 | `<espacio>cp` / `<espacio>um`           | Markdown: navegador / render en nvim        |
-| `<espacio>l` / `:LazyExtras` / `:Mason` | Plugins / lenguajes / servidores            |
+| `:Lazy` / `:LazyExtras` / `:Mason`      | Plugins / lenguajes / servidores            |
 
 **Si falla**
 

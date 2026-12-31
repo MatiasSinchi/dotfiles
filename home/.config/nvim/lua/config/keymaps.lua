@@ -155,3 +155,13 @@ for _, mode in ipairs({ "n", "t" }) do
   vim.keymap.set(mode, "<A-l>", move_border("l"), { desc = "Ventana crece a la derecha" })
   vim.keymap.set(mode, "<A-=>", "<cmd>wincmd =<cr>", { desc = "Igualar ventanas" })
 end
+
+-- <espacio>1 … <espacio>5: saltar a la tab (tabpage) con ese número
+-- (si esa tab no existe, no hace nada)
+for i = 1, 5 do
+  vim.keymap.set("n", "<leader>" .. i, function()
+    if i <= vim.fn.tabpagenr("$") then
+      vim.cmd("tabnext " .. i)
+    end
+  end, { desc = "Ir a tab " .. i })
+end
