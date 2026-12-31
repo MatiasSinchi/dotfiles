@@ -250,7 +250,8 @@
 | ---------------------------- | ------------------------------------------------------- |
 | `Caps`                       | Salir de insert, visual y menús (única forma)           |
 | `Ctrl+H/J/K/L`               | Cambiar de ventana                                      |
-| `⌥J` / `⌥K`                  | Mover la línea abajo / arriba                           |
+| `⌥H/J/K/L`                   | Ventana crece a la izq. / abajo / arriba / der. (`⌥=` iguala) |
+| `⌥J` / `⌥K` en insert/visual | Mover la línea abajo / arriba                           |
 | `U`                          | Rehacer                                                 |
 | `x` / `X`                    | Borrar un carácter sin copiarlo                         |
 | `Tab`                        | Aceptar la sugerencia                                   |
@@ -264,7 +265,7 @@
 
 | Tecla                         | Acción                         |
 | ----------------------------- | ------------------------------ |
-| `<espacio><espacio>`          | Archivos                       |
+| `<espacio><espacio>`          | Archivos (desde la raíz del repo) |
 | `<espacio>/` / `<espacio>sw`  | Texto / palabra bajo el cursor |
 | `<espacio>fr` / `<espacio>fp` | Recientes / proyectos          |
 | `<espacio>e`                  | Explorador                     |
@@ -310,6 +311,7 @@
 | No hay sugerencias grises | Copilot arranca apagado: `<espacio>at`             |
 | Angular no autocompleta   | Necesita `angular.json` o `nx.json` en el proyecto |
 | Falta un servidor         | `:Mason` y espera a que termine antes de cerrar    |
+| `⌥L` escribe símbolos     | Rex → Ajustes → Option key = Left sends Alt        |
 
 ## Go
 

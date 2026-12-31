@@ -7,7 +7,7 @@
   "permissions": {
     "defaultMode": "auto"
   },
-  "model": "claude-opus-5-6",
+  "model": "sonnet",
   "hooks": {
     "PostToolUse": [
       {

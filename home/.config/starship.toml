@@ -31,8 +31,8 @@ palette = "catppuccin_macchiato"
 color_bg1 = "#494d64" # surface1
 color_bg2 = "#5b6078" # surface2
 color_bg3 = "#363a4f" # surface0
-color_bg4 = "#24273a" # base
-color_bg5 = "#1e2030" # mantle
+color_bg4 = "#16192a" # fondo de la terminal (antes base #24273a)
+color_bg5 = "#16192a" # fondo de la terminal (antes mantle #1e2030)
 
 color_blue = "#8aadf4" # blue (más claro y brillante que tu #769ff0)
 color_gray = "#a5adcb" # subtext0

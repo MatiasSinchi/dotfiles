@@ -14,6 +14,13 @@
 local karabiner_cli = "/opt/homebrew/bin/karabiner_cli"
 if vim.fn.executable(karabiner_cli) == 1 then
   local group = vim.api.nvim_create_augroup("karabiner_in_nvim", { clear = true })
+  -- Solo cuenta un nvim con interfaz (TUI). Un `nvim --headless` (scripts, pruebas)
+  -- no debe tocar la variable: al salir la ponía en 0 y Option+HJKL volvían a ser
+  -- flechas aunque tu nvim real siguiera abierto.
+  local function has_ui()
+    return #vim.api.nvim_list_uis() > 0
+  end
+  local focused = false -- este nvim cree tener el foco (para no apagar la variable si otro nvim la usa)
   local function set_in_nvim(value, sync)
     local cmd = { karabiner_cli, "--set-variables", '{"in_nvim":' .. value .. "}" }
     if sync then
@@ -24,19 +31,34 @@ if vim.fn.executable(karabiner_cli) == 1 then
   end
   vim.api.nvim_create_autocmd({ "VimEnter", "FocusGained", "VimResume" }, {
     group = group,
-    callback = function() set_in_nvim(1) end,
+    callback = function()
+      if has_ui() then
+        focused = true
+        set_in_nvim(1)
+      end
+    end,
   })
   vim.api.nvim_create_autocmd({ "FocusLost", "VimSuspend" }, {
     group = group,
-    callback = function() set_in_nvim(0) end,
+    callback = function()
+      if has_ui() then
+        focused = false
+        set_in_nvim(0)
+      end
+    end,
   })
   vim.api.nvim_create_autocmd("VimLeavePre", {
     group = group,
-    callback = function() set_in_nvim(0, true) end,
+    callback = function()
+      if has_ui() and focused then
+        set_in_nvim(0, true)
+      end
+    end,
   })
   -- Cuando abres nvim sin archivo, LazyVim carga autocmds.lua en VeryLazy
   -- (después de VimEnter), así que el autocmd VimEnter no llega a dispararse.
-  if vim.v.vim_did_enter == 1 and #vim.api.nvim_list_uis() > 0 then
+  if vim.v.vim_did_enter == 1 and has_ui() then
+    focused = true
     set_in_nvim(1)
   end
 end

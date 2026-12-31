@@ -3,6 +3,7 @@
 {
   "default": true,
   "MD013": false, // largo de línea (80)
+  "MD028": false, // línea en blanco dentro de un bloque de cita (>)
   "MD033": false, // HTML dentro del markdown
   "MD036": false, // negrita usada como título
   "MD041": false, // la primera línea no es un título
