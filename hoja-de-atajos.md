@@ -73,7 +73,7 @@
 
 | Tecla                   | Acción                                                            |
 | ----------------------- | ----------------------------------------------------------------- |
-| `✦A`                    | btop en su sesión de Rex                                          |
+| `✦B`                    | btop en su sesión de Rex                                          |
 | `✦F`                    | yazi en su sesión de Rex                                          |
 | `✦V`                    | nvim único en su sesión de Rex (`nvim .` en ~); si ya existe, lo trae |
 | `✦Y`                    | Trae al frente la ventana de mpv                                  |
@@ -413,7 +413,7 @@ Se configura en `~/.config/nvim/lua/plugins/which-key.lua`.
 
 | Tecla           | Acción                                    |
 | --------------- | ----------------------------------------- |
-| `✦A` o `top`    | Abrir                                     |
+| `✦B` o `top`    | Abrir                                     |
 | `1` `2` `3` `4` | Mostrar CPU, memoria, red, procesos       |
 | `p`             | Siguiente preset                          |
 | `←` `→` / `r`   | Cambiar columna de orden / invertir       |
