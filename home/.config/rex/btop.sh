@@ -1,6 +1,6 @@
 #!/bin/sh
 # Abre btop en su propia sesión de Rex llamada "btop" y la trae al frente.
-# Si la sesión ya existe, solo cambia a ella. Lo usan Hyper+A (Hammerspoon)
+# Si la sesión ya existe, solo cambia a ella. Lo usan Hyper+B (Hammerspoon)
 # y cmd+shift+b (acción btop_window en init.lua).
 REX=/opt/homebrew/bin/rex
 JQ=/usr/bin/jq

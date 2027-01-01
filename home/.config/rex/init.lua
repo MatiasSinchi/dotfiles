@@ -72,7 +72,7 @@ rex.action{
 rex.bind("cmd+shift+y", "yazi_split")
 
 -- btop en su propia sesión "btop" (cmd+shift+b). Si ya existe, cambia a ella.
--- Hyper+A (Hammerspoon) llama directo a ~/.config/rex/btop.sh.
+-- Hyper+B (Hammerspoon) llama directo a ~/.config/rex/btop.sh.
 rex.action{
   name  = "btop_window",
   title = "Open btop",

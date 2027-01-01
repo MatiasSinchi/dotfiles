@@ -142,9 +142,9 @@ mouseFollowsFocusFilter:subscribe(hs.window.filter.windowFocused, function(win)
     end)
 end)
 
--- ✦A (Hyper + A): abre btop en Rex (reemplaza Activity Monitor).
+-- ✦B (Hyper + B): abre btop en Rex (reemplaza Activity Monitor).
 -- ~/.config/rex/btop.sh crea (o reutiliza) la sesión "btop" y la trae al frente.
-hs.hotkey.bind({"cmd", "ctrl", "alt", "shift"}, "a", function()
+hs.hotkey.bind({"cmd", "ctrl", "alt", "shift"}, "b", function()
     hs.task.new(os.getenv("HOME") .. "/.config/rex/btop.sh", nil):start()
 end)
 
@@ -226,3 +226,24 @@ for tecla, dir in pairs({ pageup = 1, pagedown = -1 }) do
         function() scrollPagina.empezar(dir) end,
         function() scrollPagina.soltar(dir) end)
 end
+
+-- Pantalla integrada: más grande cuando hay monitor externo conectado
+local NOMBRE_INTEGRADA = "Built-in Retina Display"
+local MODO_SOLO    = { w = 1440, h = 900 }
+local MODO_EXTERNO = { w = 1280, h = 800 }
+
+local function ajustarPantallaIntegrada()
+    local integrada -- comparación literal: hs.screen.find usa patrones Lua y el "-" rompe el match
+    for _, s in ipairs(hs.screen.allScreens()) do
+        if s:name() == NOMBRE_INTEGRADA then integrada = s end
+    end
+    if not integrada then return end -- modo clamshell: no está activa
+    local m = (#hs.screen.allScreens() > 1) and MODO_EXTERNO or MODO_SOLO
+    local actual = integrada:currentMode()
+    if actual.w ~= m.w or actual.h ~= m.h then -- evita bucle con el watcher
+        integrada:setMode(m.w, m.h, 2, 60, 8)
+    end
+end
+
+pantallaWatcher = hs.screen.watcher.new(ajustarPantallaIntegrada):start() -- global: evita el GC
+ajustarPantallaIntegrada()
