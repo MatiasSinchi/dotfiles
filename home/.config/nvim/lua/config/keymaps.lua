@@ -7,6 +7,10 @@
 vim.keymap.set("n", "x", '"_x', { desc = "Delete char (no yank)" })
 vim.keymap.set("n", "X", '"_X', { desc = "Delete char before (no yank)" })
 
+-- Split horizontal con <espacio>_ (antes <espacio>-, que se confundía con el dash)
+pcall(vim.keymap.del, "n", "<leader>-")
+vim.keymap.set("n", "<leader>_", "<C-W>s", { desc = "Split Window Below", remap = true })
+
 -- Carpeta del archivo abierto (o la de trabajo, si el buffer no es un archivo)
 local function file_dir()
   local dir = vim.fn.expand("%:p:h")

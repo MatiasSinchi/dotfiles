@@ -44,7 +44,7 @@ return {
       { "<leader>3", hidden = true },
       { "<leader>4", hidden = true },
       { "<leader>5", hidden = true },
-      { "<leader>-", hidden = true }, -- dividir abajo
+      { "<leader>_", hidden = true }, -- dividir abajo
       { "<leader>|", hidden = true }, -- dividir a la derecha
       { "<leader>l", hidden = true }, -- :Lazy
       { "<leader>L", hidden = true }, -- changelog de LazyVim
