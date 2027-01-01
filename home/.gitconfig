@@ -1,6 +1,6 @@
 [user]
 	name = Matias Sinchi
-	email = 147670650+MatiasSinchi@users.noreply.github.com
+	email = 147670650+matiass88@users.noreply.github.com
 [filter "lfs"]
 	clean = git-lfs clean -- %f
 	smudge = git-lfs smudge -- %f

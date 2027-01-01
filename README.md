@@ -82,7 +82,7 @@ Requisitos: macOS con acceso a internet y una cuenta de GitHub.
 2. **Clonar el repo**
 
    ```sh
-   gh repo clone MatiasSinchi/dotfiles ~/dotfiles
+   gh repo clone matiass88/dotfiles ~/dotfiles
    ```
 
 3. **Programas** (tarda un rato)
