@@ -8,3 +8,5 @@
 # Export de Raycast: cifrado, pero no se publica (se guarda a mano en iCloud/Documents)
 raycast/
 *.rayconfig
+# Caché de youtube-tui (suscripciones + videos recientes): cambia en cada sync y no es configuración
+subscriptions.json
