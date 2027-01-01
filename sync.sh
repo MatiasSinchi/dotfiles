@@ -18,7 +18,4 @@ while IFS= read -r p; do
   fi
 done < manifest.txt
 command -v brew >/dev/null && brew bundle dump --force --file=Brewfile >/dev/null && echo "Brewfile actualizado"
-# Raycast: se exporta a mano desde la app (Settings > Advanced > Export). Copia el más reciente.
-latest=$(ls -t "$HOME"/Documents/raycast_config/*.rayconfig 2>/dev/null | head -1 || true)
-[[ -n "${latest:-}" ]] && cp "$latest" raycast/raycast.rayconfig && echo "Raycast: $(basename "$latest")"
 echo "Listo. Revisa con: git -C ~/dotfiles status"

@@ -5,3 +5,6 @@
 .config/atuin/atuin-receipt.json
 .env
 *.key
+# Export de Raycast: cifrado, pero no se publica (se guarda a mano en iCloud/Documents)
+raycast/
+*.rayconfig

@@ -3,7 +3,6 @@
 Karabiner -> Hammerspoon -> Raycast -> Rex -> zsh -> TUIs.
 
 - `home/` espejo de `$HOME` (solo lo listado en `manifest.txt`)
-- `raycast/` export `.rayconfig` (cifrado con contraseña; **guárdala en tu gestor de contraseñas**)
 - `Brewfile` programas instalados (`brew bundle`)
 - `sync.sh` sistema -> repo (úsalo antes de cada commit)
 - `install.sh` repo -> sistema (Mac nueva; respalda lo reemplazado en `~/dotfiles-backup-<fecha>`)
@@ -17,8 +16,8 @@ Karabiner -> Hammerspoon -> Raycast -> Rex -> zsh -> TUIs.
     brew install git gh && gh auth login
     gh repo clone dotfiles ~/dotfiles && ~/dotfiles/install.sh
     brew bundle --file=~/dotfiles/Brewfile
-    # Raycast: Settings > Advanced > Import (raycast/raycast.rayconfig)
+    # Raycast: Settings > Advanced > Import (el .rayconfig no está en el repo: se guarda aparte)
 
 ## No versionado (a propósito)
 
-`gh/hosts.yml`, `atuin/atuin-receipt.json`, claves de atuin, `~/Library/Application Support/rex` (estado/runtime), backups `*.bak*` de Karabiner.
+`raycast/*.rayconfig` (export cifrado, se guarda aparte), `gh/hosts.yml`, `atuin/atuin-receipt.json`, claves de atuin, `~/Library/Application Support/rex` (estado/runtime), backups `*.bak*` de Karabiner.
