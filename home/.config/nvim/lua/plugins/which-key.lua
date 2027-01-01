@@ -35,7 +35,7 @@ return {
     vim.list_extend(opts.spec, {
       {
         mode = { "n", "x" },
-        { "<leader>a", group = "copilot" },
+        -- <leader>a ("+ai") ya lo declara el extra ai.copilot-chat
         { "<leader>S", group = "scratch | notas" },
       },
       -- ocultos del menú (siguen funcionando)
