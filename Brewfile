@@ -81,6 +81,8 @@ brew "rust"
 brew "starship"
 # Postgres development platform
 brew "supabase"
+# Change macOS audio source from the command-line
+brew "switchaudio-osx"
 # Official tldr client written in Rust
 brew "tlrc"
 # CLI tool that moves files or folder to the trash
@@ -141,6 +143,8 @@ cask "notion"
 cask "raycast"
 # Terminal multiplexer with persistent sessions
 cask "rex-app"
+# WebKit-based web browser
+cask "search-browser"
 # Screenshot measurement and annotation tool
 cask "shottr"
 # Music streaming service

@@ -164,7 +164,7 @@ alias gtree="git log --graph --abbrev-commit --decorate --format=format:'%C(bold
 # ----------------------------------------------------------------------------
 # 7. ALIAS: TUI
 # ----------------------------------------------------------------------------
-alias l="lazygit"        # git en TUI
+alias lazy="lazygit"        # git en TUI
 alias f="fzf"            # buscador difuso (usa FZF_DEFAULT_COMMAND de arriba)
 alias yt="youtube-tui"   # YouTube en TUI (cargo)
 # y  -> yazi, es una función (ver sección 9) para que el shell quede en la carpeta donde sales
@@ -197,6 +197,21 @@ function y() {
   IFS= read -r -d '' cwd < "$tmp"
   [ -n "$cwd" ] && [ "$cwd" != "$PWD" ] && [ -d "$cwd" ] && builtin cd -- "$cwd"
   command rm -f -- "$tmp"   # `command` evita el alias rm=trash
+}
+
+# audio: selector de salida de audio (switchaudio-osx + fzf) con modo normal estilo vim.
+#   Abre en modo normal (prompt `normal>`): j/k mover · g/G primero/último · Enter elegir · q salir
+#   i o / = pasar a insert (escribes para filtrar) · Esc = volver a normal (no cierra).
+#   Esc+tecla muy rápido llega como Alt+tecla: alt-j/k/g/q hacen Esc + esa tecla.
+function audio() {
+  local dev keys="j,k,g,G,i,/,q" norm="change-prompt(normal> )+rebind(j,k,g,G,i,/,q)"
+  dev=$(SwitchAudioSource -a -t output | fzf --prompt="normal> " --height=40% --cycle \
+    --bind "esc:transform:[[ \$FZF_PROMPT == 'normal> ' ]] || echo '$norm'" \
+    --bind "j:down,k:up,g:first,G:last,q:abort" \
+    --bind "alt-j:$norm+down,alt-k:$norm+up,alt-g:$norm+first,alt-q:abort" \
+    --bind "i:unbind($keys)+change-prompt(salida> )" \
+    --bind "/:unbind($keys)+change-prompt(salida> )") \
+    && SwitchAudioSource -s "$dev" -t output
 }
 
 # ----------------------------------------------------------------------------
