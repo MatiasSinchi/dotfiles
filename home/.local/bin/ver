@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Abre videos de YouTube en mpv y los controla, también desde el iPhone (Rex).
+"""Abre videos de YouTube y directos de Twitch en mpv y los controla, también desde el iPhone (Rex).
 
   ver ENLACE      abre el video; si ya hay uno en marcha, lo pone en cola
   ver             igual, con el enlace que esté copiado
@@ -9,7 +9,8 @@
   ver siguiente   pasa al siguiente de la cola
   ver cerrar      cierra el video y vacía la cola
 
-Solo acepta enlaces de YouTube. Solo controla videos abiertos con «ver».
+Acepta enlaces de YouTube y de Twitch (twitch.tv/canal, /videos/ID, clips).
+Los de Twitch se ven hasta en 720p y sin chat. Solo controla videos abiertos con «ver».
 """
 import fcntl
 import json
@@ -26,7 +27,11 @@ REGISTRO = os.path.join(CARPETA, 'mpv.log')
 ESPERA_MAX = 40  # segundos hasta dejar de esperar a que cargue el video
 
 ENLACE = re.compile(
-    r'https?://(?:(?:www|m|music)\.)?(?:youtube\.com|youtu\.be)/[\w\-.~/?=&%@+]+', re.ASCII)
+    r'(?:https?://)?(?:(?:(?:www|m|music)\.)?(?:youtube\.com|youtu\.be)/[\w\-.~/?=&%@+]+'
+    r'|(?:(?:www|m)\.)?twitch\.tv/[\w\-.~/?=&%@+]+|clips\.twitch\.tv/[\w\-.~/?=&%@+]+)',
+    re.ASCII)
+# Twitch: tope de calidad para gastar menos CPU/batería.
+FORMATO_TWITCH = 'best[height<=?720]/best'
 
 
 class Mpv:
@@ -86,15 +91,18 @@ def motivo_del_fallo():
 def abre(texto):
     m = ENLACE.search(texto)
     if not m:
-        sys.exit('ver: no encuentro un enlace de YouTube.')
+        sys.exit('ver: no encuentro un enlace de YouTube ni de Twitch.')
     url = m.group()
+    if not url.startswith('http'):
+        url = 'https://' + url
+    opcion = f'ytdl-format={FORMATO_TWITCH}' if 'twitch.tv' in url else None
 
     # El candado evita abrir dos ventanas si llegan dos enlaces casi a la vez.
     with open(os.path.join(CARPETA, 'candado'), 'w') as candado:
         fcntl.flock(candado, fcntl.LOCK_EX)
         mpv = conecta()
         if mpv:
-            if mpv.orden('loadfile', url, 'append-play') is None:
+            if mpv.orden('loadfile', url, 'append-play', -1, opcion or '') is None:
                 sys.exit('ver: mpv no aceptó el video.')
             total = mpv.orden('get_property', 'playlist-count') or 1
             actual = mpv.orden('get_property', 'playlist-pos') or 0
@@ -109,7 +117,7 @@ def abre(texto):
             # Sesión propia: el video sigue aunque se cierre la terminal.
             proceso = subprocess.Popen(
                 ['mpv', f'--input-ipc-server={SOCKET}', '--input-terminal=no',
-                 '--term-status-msg=', '--', url],
+                 '--term-status-msg=', *([f'--{opcion}'] if opcion else []), '--', url],
                 stdin=subprocess.DEVNULL, stdout=registro, stderr=registro,
                 start_new_session=True)
         limite = time.monotonic() + 10

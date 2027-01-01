@@ -9,7 +9,11 @@ A veces YouTube entrega a visionos URLs que dan 403 a mitad del video. Se
 detectan pidiendo unos bytes del final; en ese caso se pide otra sesión.
 
 Si la vía rápida no sirve (directos, que solo tienen HLS, videos que visionos no
-admite o 403 repetidos), se usa yt-dlp sin cambios.
+admite, 403 repetidos o el aviso de "confirma que no eres un bot"), se usa yt-dlp
+sin cambios.
+
+visionos no admite cookies y leer las de Chrome tarda unos 3 s. Por eso la vía
+rápida se prueba SIN las cookies de mpv.conf y estas solo se usan en el respaldo.
 """
 import json
 import os
@@ -46,11 +50,25 @@ def se_corta(info):
     return False
 
 
+def sin_cookies(args):
+    """Quita --cookies-from-browser X / --cookies-from-browser=X / --cookies F."""
+    salida, saltar = [], False
+    for a in args:
+        if saltar:
+            saltar = False
+        elif a in ('--cookies-from-browser', '--cookies'):
+            saltar = True
+        elif not a.startswith(('--cookies-from-browser=', '--cookies=')):
+            salida.append(a)
+    return salida
+
+
 def main():
     args = sys.argv[1:]
     if args and re.match(r'(https?://)?([\w-]+\.)*(youtube\.com|youtu\.be)/', args[-1]):
+        rapidos = sin_cookies(args)
         for _ in range(INTENTOS):
-            r = subprocess.run(['yt-dlp', *RAPIDO, *args], capture_output=True)
+            r = subprocess.run(['yt-dlp', *RAPIDO, *rapidos], capture_output=True)
             if r.returncode != 0:
                 break
             try:
@@ -60,6 +78,9 @@ def main():
             if not cortado:
                 sys.stdout.buffer.write(r.stdout)
                 return
+    if args and re.match(r'(https?://)?([\w-]+\.)*twitch\.tv/', args[-1]):
+        # Con las cookies de Chrome Twitch responde 401 (token de sesión caducado).
+        args = sin_cookies(args)
     os.execvp('yt-dlp', ['yt-dlp', *args])
 
 
